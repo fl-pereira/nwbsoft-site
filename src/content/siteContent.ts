@@ -106,12 +106,12 @@ export const headerActions: readonly HeaderActionItem[] = [
 
 export const heroContent: HeroContent = {
   headlineLines: ['DESCOMPLIQUE', 'SUA ROTINA'],
-  subtitle: 'Soluções de software e serviços de TI para mais eficiência no seu dia a dia.',
+  subtitle: 'Soluções de software e serviços de TI para maior eficiência de seu negócio.',
   ctaLabel: 'Conheça nossas soluções',
   ctaHref: '#solucoes',
   glassCard: {
     eyebrow: 'NWBSOFT',
-    title: 'Software.',
+    title: 'OTIMIZE',
     description: 'Tecnologia pensada para simplificar processos.',
   },
 } as const;
@@ -122,15 +122,16 @@ export const whatWeDoContent: WhatWeDoContent = {
     {
       id: 'desenvolvimento-software',
       icon: 'monitor',
-      title: 'Desenvolvimento de software',
-      description: 'Criamos soluções digitais para organizar, automatizar e integrar processos.',
+      title: 'DESENVOLVIMENTO DE SOFTWARE',
+      description:
+        'Transformamos processos manuais em sistemas eficientes. Criamos soluções digitais que reduzem retrabalho, conectam dados e acompanham o crescimento do seu negócio.',
     },
     {
       id: 'servicos',
       icon: 'layers',
-      title: 'Serviços de TI',
+      title: 'SERVIÇOS DE TI',
       description:
-        'Estamos estruturando serviços de suporte, atendimento por chamados e apoio tecnológico para empresas.',
+        'Suporte técnico, atendimento por chamados e apoio tecnológico para manter a operação da sua empresa estável e segura no dia a dia.',
     },
   ],
 } as const;

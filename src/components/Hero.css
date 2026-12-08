@@ -146,7 +146,7 @@
   font-size: var(--text-glass-title);
   font-weight: 600;
   line-height: 1.15;
-  letter-spacing: -0.02em;
+  letter-spacing: 0.02em;
   color: var(--color-text-inverse);
 }
 

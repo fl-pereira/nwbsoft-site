@@ -59,9 +59,10 @@
 }
 
 .what-we-do__item-title {
-  font-size: var(--text-card-title);
-  font-weight: 600;
+  font-size: 0.9375rem;
+  font-weight: 700;
   line-height: 1.35;
+  letter-spacing: 0.04em;
   color: var(--color-text-primary);
 }
 

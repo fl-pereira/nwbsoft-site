@@ -50,7 +50,7 @@ describe('NWBSOFT Institucional Alpha — Página Completa', () => {
     const main = screen.getByRole('main');
     expect(
       within(main).getByText(
-        'Soluções de software e serviços de TI para mais eficiência no seu dia a dia.',
+        'Soluções de software e serviços de TI para maior eficiência de seu negócio.',
       ),
     ).toBeInTheDocument();
 
@@ -58,7 +58,7 @@ describe('NWBSOFT Institucional Alpha — Página Completa', () => {
     expect(cta).toHaveAttribute('href', '#solucoes');
 
     expect(within(main).getByText('NWBSOFT')).toBeInTheDocument();
-    expect(within(main).getByText('Software.')).toBeInTheDocument();
+    expect(within(main).getByText('OTIMIZE')).toBeInTheDocument();
     expect(
       within(main).getByText('Tecnologia pensada para simplificar processos.'),
     ).toBeInTheDocument();
@@ -71,17 +71,17 @@ describe('NWBSOFT Institucional Alpha — Página Completa', () => {
       screen.getByRole('heading', { level: 2, name: 'Soluções de software e serviços de TI' }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole('heading', { level: 3, name: 'Desenvolvimento de software' }),
+      screen.getByRole('heading', { level: 3, name: 'DESENVOLVIMENTO DE SOFTWARE' }),
     ).toBeInTheDocument();
     expect(
       screen.getByText(
-        'Criamos soluções digitais para organizar, automatizar e integrar processos.',
+        'Transformamos processos manuais em sistemas eficientes. Criamos soluções digitais que reduzem retrabalho, conectam dados e acompanham o crescimento do seu negócio.',
       ),
     ).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 3, name: 'Serviços de TI' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 3, name: 'SERVIÇOS DE TI' })).toBeInTheDocument();
     expect(
       screen.getByText(
-        'Estamos estruturando serviços de suporte, atendimento por chamados e apoio tecnológico para empresas.',
+        'Suporte técnico, atendimento por chamados e apoio tecnológico para manter a operação da sua empresa estável e segura no dia a dia.',
       ),
     ).toBeInTheDocument();
   });
