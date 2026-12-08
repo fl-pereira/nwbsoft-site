@@ -1,0 +1,122 @@
+import { useEffect, useState } from 'react';
+import { Menu, X } from 'lucide-react';
+import { headerActions, navLinks, siteBrand } from '../content/siteContent';
+import './Header.css';
+
+export function Header() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMobileMenuOpen(false);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [mobileMenuOpen]);
+
+  const handleCloseMenu = () => {
+    setMobileMenuOpen(false);
+  };
+
+  return (
+    <header className="site-header">
+      <div className="container site-header__inner">
+        <a
+          href={siteBrand.homeHref}
+          className="site-header__brand"
+          onClick={handleCloseMenu}
+        >
+          {siteBrand.name}
+        </a>
+
+        <div className="site-header__desktop">
+          <nav className="site-header__nav" aria-label="Navegação principal">
+            <ul className="site-header__nav-list">
+              {navLinks.map((item) => (
+                <li key={item.href}>
+                  <a href={item.href} className="site-header__nav-link">
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <span className="site-header__divider" aria-hidden="true" />
+
+          <div className="site-header__actions">
+            {headerActions.map((action) => (
+              <button
+                key={action.id}
+                type="button"
+                className={`site-header__btn site-header__btn--${action.variant}`}
+                aria-disabled="true"
+                title={action.statusMessage}
+                onClick={(event) => event.preventDefault()}
+              >
+                {action.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <button
+          type="button"
+          className="site-header__menu-toggle"
+          aria-expanded={mobileMenuOpen}
+          aria-controls="mobile-navigation"
+          aria-label={mobileMenuOpen ? 'Fechar menu' : 'Abrir menu'}
+          onClick={() => setMobileMenuOpen((prev) => !prev)}
+        >
+          {mobileMenuOpen ? (
+            <X size={20} strokeWidth={1.75} aria-hidden="true" />
+          ) : (
+            <Menu size={20} strokeWidth={1.75} aria-hidden="true" />
+          )}
+        </button>
+      </div>
+
+      {mobileMenuOpen ? (
+        <div id="mobile-navigation" className="site-header__mobile-panel">
+          <div className="container site-header__mobile-inner">
+            <nav aria-label="Navegação mobile">
+              <ul className="site-header__mobile-nav">
+                {navLinks.map((item) => (
+                  <li key={item.href}>
+                    <a
+                      href={item.href}
+                      className="site-header__mobile-link"
+                      onClick={handleCloseMenu}
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <div className="site-header__mobile-actions">
+              {headerActions.map((action) => (
+                <button
+                  key={action.id}
+                  type="button"
+                  className={`site-header__btn site-header__btn--${action.variant} site-header__btn--mobile`}
+                  aria-disabled="true"
+                  title={action.statusMessage}
+                  onClick={(event) => event.preventDefault()}
+                >
+                  {action.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      ) : null}
+    </header>
+  );
+}

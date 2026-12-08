@@ -1,0 +1,13 @@
+.site-main {
+  padding-top: var(--header-height);
+}
+
+.site-main:focus {
+  outline: none;
+}
+
+@media (max-width: 920px) {
+  .site-main {
+    padding-top: var(--header-height-mobile);
+  }
+}

@@ -1,0 +1,70 @@
+/*
+ * Tokens visuais locais candidatos do site institucional NWBSOFT (Alpha).
+ * Não alteram o DESIGN_SYSTEM.md corporativo nem constituem homologação definitiva.
+ */
+
+:root {
+  /* Tipografia */
+  --font-sans:
+    'Inter Variable', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-glass-title: clamp(2rem, 3.1vw, 2.55rem);
+  --text-hero: clamp(1.85rem, 4.1vw, 3.25rem);
+
+  --leading-tight: 1.07;
+  --leading-snug: 1.35;
+  --leading-relaxed: 1.55;
+
+  --tracking-brand: 0.24em;
+  --tracking-eyebrow: 0.22em;
+  --tracking-tight: -0.02em;
+
+  /* Superfícies e texto (tema claro base) */
+  --color-bg-page: #ffffff;
+  --color-bg-subtle: #f7f9f9;
+  --color-surface: #ffffff;
+  --color-text-primary: #1c262c;
+  --color-text-secondary: #4a5963;
+  --color-text-inverse: #ffffff;
+  --color-text-inverse-muted: rgba(235, 244, 246, 0.86);
+
+  /* Paleta candidata NWBSOFT (grafite, teal, azul acinzentado) */
+  --color-teal-primary: #225e57;
+  --color-teal-hover: #1b4d47;
+  --color-teal-glow: #228b82;
+  --color-graphite-dark: #0e1b22;
+  --color-slate-shape-start: #687a96;
+  --color-slate-shape-end: #4c5d75;
+
+  /* Foco acessível */
+  --color-focus-light: #1b4d47;
+  --color-focus-dark: #8de0d7;
+
+  /* Bordas e sombras */
+  --color-border-subtle: rgba(20, 32, 38, 0.1);
+  --color-border-control: #d3dce0;
+  --color-border-control-hover: #aebcc2;
+  --color-border-glass: rgba(255, 255, 255, 0.25);
+  --color-border-hero-cta: rgba(255, 255, 255, 0.44);
+  --shadow-glass: 0 20px 48px rgba(4, 12, 18, 0.28);
+
+  /* Layout e espaçamento */
+  --container-max: 1200px;
+  --container-pad-desktop: 2rem;
+  --container-pad-mobile: 1.25rem;
+  --header-height: 72px;
+  --header-height-mobile: 64px;
+
+  /* Raios e transições */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-glass: 22px;
+  --radius-shape: 44px;
+  --transition-fast: 160ms ease;
+}
