@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../App';
 
-describe('NWBSOFT Institucional Alpha — Página Completa', () => {
+describe('NWBSOFT Institucional Alpha — Comunicação e Seções Completas', () => {
   afterEach(() => {
     vi.restoreAllMocks();
   });
@@ -22,7 +22,7 @@ describe('NWBSOFT Institucional Alpha — Página Completa', () => {
     expect(headings[0]).toHaveTextContent('SUA ROTINA');
   });
 
-  it('exibe marca, âncoras reais e ações sem destinos fictícios no Header', () => {
+  it('exibe marca, âncoras distintas e ações sem destinos fictícios no Header', () => {
     render(<App />);
 
     const header = screen.getByRole('banner');
@@ -44,7 +44,7 @@ describe('NWBSOFT Institucional Alpha — Página Completa', () => {
     expect(contactLink).toHaveAttribute('href', '#contato');
   });
 
-  it('exibe conteúdo do Hero e cartão de vidro fiel à Alpha', () => {
+  it('exibe conteúdo do Hero e cartão de vidro com OTIMIZE', () => {
     render(<App />);
 
     const main = screen.getByRole('main');
@@ -64,7 +64,7 @@ describe('NWBSOFT Institucional Alpha — Página Completa', () => {
     ).toBeInTheDocument();
   });
 
-  it('renderiza WhatWeDo em composição aberta com as duas frentes e âncoras', () => {
+  it('renderiza WhatWeDo em composição aberta com as duas frentes atualizadas', () => {
     render(<App />);
 
     expect(
@@ -86,51 +86,92 @@ describe('NWBSOFT Institucional Alpha — Página Completa', () => {
     ).toBeInTheDocument();
   });
 
-  it('renderiza Portfolio com exatamente os 5 produtos da Alpha, PTRP corrigido e aviso discreto', () => {
+  it('renderiza Portfolio (#solucoes) com os 5 produtos da família izi e respeita restrições comerciais', () => {
     render(<App />);
 
     const portfolioHeading = screen.getByRole('heading', {
       level: 2,
-      name: 'Conheça os projetos do ecossistema NWBSOFT',
+      name: 'Conheça as soluções da família izi',
     });
     const section = portfolioHeading.closest('section');
-    expect(section).not.toBeNull();
+    expect(section).toHaveAttribute('id', 'solucoes');
 
     const cards = within(section!).getAllByRole('article');
     expect(cards).toHaveLength(5);
 
-    expect(within(section!).getByRole('heading', { level: 3, name: 'PTRP' })).toBeInTheDocument();
-    expect(within(section!).getByText('Gestão de ponto eletrônico.')).toBeInTheDocument();
-    expect(
-      within(section!).getByRole('heading', { level: 3, name: 'ContratoHub' }),
-    ).toBeInTheDocument();
-    expect(within(section!).getByText('Gestão de contratos digitais.')).toBeInTheDocument();
-    expect(
-      within(section!).getByRole('heading', { level: 3, name: 'CentralDesk' }),
-    ).toBeInTheDocument();
-    expect(within(section!).getByText('Atendimento por chamados.')).toBeInTheDocument();
-    expect(
-      within(section!).getByRole('heading', { level: 3, name: 'Base de Conhecimento' }),
-    ).toBeInTheDocument();
-    expect(
-      within(section!).getByText('Gestão de conhecimento e procedimentos.'),
-    ).toBeInTheDocument();
-    expect(
-      within(section!).getByRole('heading', { level: 3, name: 'Propostas' }),
-    ).toBeInTheDocument();
-    expect(
-      within(section!).getByText('Elaboração e gestão de propostas comerciais.'),
-    ).toBeInTheDocument();
+    for (const [name, category] of [
+      ['iziRP', 'Gestão de ponto eletrônico'],
+      ['iziHelp', 'Gestão de chamados e atendimento'],
+      ['iziContract', 'Gestão de contratos digitais'],
+      ['iziBook', 'Gestão do conhecimento'],
+      ['iziSale', 'Propostas comerciais'],
+    ]) {
+      expect(within(section!).getByRole('heading', { level: 3, name })).toBeInTheDocument();
+      expect(within(section!).getByText(category)).toBeInTheDocument();
+    }
 
     expect(
       within(section!).getByText(
-        'As soluções apresentadas estão em diferentes etapas de desenvolvimento e planejamento. Sua disponibilidade comercial será comunicada futuramente.',
+        'As soluções da família izi estão em diferentes etapas de desenvolvimento e planejamento. Sua disponibilidade comercial será comunicada futuramente.',
       ),
     ).toBeInTheDocument();
 
+    expect(screen.queryByText(/iziSign/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/NWB Core/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/NWBSOFT AI/i)).not.toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: /Suporte Remoto/i })).not.toBeInTheDocument();
+  });
+
+  it('renderiza seção Services (#servicos) dedicada à NWB Services com as 5 frentes planejadas', () => {
+    render(<App />);
+
+    const heading = screen.getByRole('heading', { level: 2, name: 'NWB Services' });
+    const section = heading.closest('section');
+    expect(section).toHaveAttribute('id', 'servicos');
+
+    const cards = within(section!).getAllByRole('article');
+    expect(cards).toHaveLength(5);
+
+    for (const areaTitle of [
+      'Suporte técnico',
+      'Manutenção preventiva',
+      'Infraestrutura de TI',
+      'Segurança e backups',
+      'Apoio tecnológico empresarial',
+    ]) {
+      expect(
+        within(section!).getByRole('heading', { level: 3, name: areaTitle }),
+      ).toBeInTheDocument();
+    }
+
+    expect(
+      within(section!).getByText(/Modelo de atendimento recorrente em estruturação/),
+    ).toBeInTheDocument();
+  });
+
+  it('renderiza seção About (#sobre) com o texto institucional e os 3 pilares de entrega', () => {
+    render(<App />);
+
+    const heading = screen.getByRole('heading', { level: 2, name: 'Sobre a NWBSOFT' });
+    const section = heading.closest('section');
+    expect(section).toHaveAttribute('id', 'sobre');
+
+    expect(
+      within(section!).getByText(/A NWBSOFT desenvolve softwares e oferece apoio tecnológico/),
+    ).toBeInTheDocument();
+    expect(
+      within(section!).getByRole('heading', { level: 3, name: 'O que sustenta a nossa entrega:' }),
+    ).toBeInTheDocument();
+
+    for (const pillarTitle of [
+      'Vivência em ambientes críticos',
+      'Atuação ponta a ponta',
+      'Gestão e previsibilidade',
+    ]) {
+      expect(
+        within(section!).getByRole('heading', { level: 4, name: pillarTitle }),
+      ).toBeInTheDocument();
+    }
   });
 
   it('renderiza ContactCTA com botão provisório acessível sem destino fictício', () => {
@@ -157,7 +198,7 @@ describe('NWBSOFT Institucional Alpha — Página Completa', () => {
     expect(within(footer).queryByText(/Termos de Uso/i)).not.toBeInTheDocument();
   });
 
-  it('garante que todas as âncoras internas (#...) apontam para IDs reais no DOM', () => {
+  it('garante que todas as âncoras internas (#...) apontam para IDs únicos e reais no DOM', () => {
     render(<App />);
 
     const links = Array.from(document.querySelectorAll('a[href^="#"]'));
@@ -166,8 +207,14 @@ describe('NWBSOFT Institucional Alpha — Página Completa', () => {
     for (const link of links) {
       const targetId = link.getAttribute('href')?.slice(1);
       expect(targetId).toBeTruthy();
-      expect(document.getElementById(targetId!)).not.toBeNull();
+      expect(document.querySelectorAll(`[id="${targetId}"]`)).toHaveLength(1);
     }
+
+    const sectionTargets = ['#solucoes', '#servicos', '#sobre'];
+    const resolvedSections = sectionTargets.map(
+      (href) => document.getElementById(href.slice(1)),
+    );
+    expect(new Set(resolvedSections).size).toBe(3);
   });
 
   it('abre e fecha o menu mobile de forma acessível inclusive com Escape', async () => {

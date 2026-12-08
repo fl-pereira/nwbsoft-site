@@ -16,7 +16,7 @@ export function WhatWeDo() {
   const { ref, revealState } = useRevealOnScroll<HTMLDivElement>();
 
   return (
-    <section id="sobre" className="what-we-do" aria-labelledby="what-we-do-heading">
+    <section id="visao-geral" className="what-we-do" aria-labelledby="what-we-do-heading">
       <div className="container what-we-do__grid" ref={ref} data-reveal={revealState}>
         <div className="what-we-do__intro">
           <h2 id="what-we-do-heading" className="what-we-do__title">

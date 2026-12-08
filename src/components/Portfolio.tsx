@@ -25,10 +25,12 @@ export function Portfolio() {
     <section id="solucoes" className="portfolio" aria-labelledby="portfolio-heading">
       <div className="container" ref={ref} data-reveal={revealState}>
         <div className="portfolio__header">
+          <p className="section-eyebrow">{portfolioContent.eyebrow}</p>
           <h2 id="portfolio-heading" className="portfolio__title">
             {portfolioContent.title}
           </h2>
           <div className="section-accent portfolio__accent" aria-hidden="true" />
+          <p className="portfolio__subtitle">{portfolioContent.subtitle}</p>
         </div>
 
         <ul className="portfolio__grid">
@@ -39,6 +41,7 @@ export function Portfolio() {
                   <ProductIcon icon={product.icon} />
                 </div>
                 <h3 className="portfolio-card__title">{product.name}</h3>
+                <p className="portfolio-card__category">{product.category}</p>
                 <p className="portfolio-card__desc">{product.description}</p>
               </article>
             </li>

@@ -40,13 +40,46 @@ export interface PortfolioProduct {
   id: string;
   icon: 'clock' | 'file-text' | 'headphones' | 'book-open' | 'bar-chart';
   name: string;
+  category: string;
   description: string;
 }
 
 export interface PortfolioContent {
+  eyebrow: string;
   title: string;
+  subtitle: string;
   products: readonly PortfolioProduct[];
   availabilityNotice: string;
+}
+
+export interface ServiceArea {
+  id: string;
+  icon: 'headset' | 'shield-check' | 'network' | 'lock' | 'compass';
+  title: string;
+  description: string;
+}
+
+export interface ServicesContent {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  areas: readonly ServiceArea[];
+  availabilityNotice: string;
+}
+
+export interface AboutPillar {
+  id: string;
+  icon: 'server' | 'workflow' | 'line-chart';
+  title: string;
+  description: string;
+}
+
+export interface AboutContent {
+  eyebrow: string;
+  title: string;
+  intro: string;
+  pillarsHeading: string;
+  pillars: readonly AboutPillar[];
 }
 
 export interface ContactCtaContent {
@@ -127,7 +160,7 @@ export const whatWeDoContent: WhatWeDoContent = {
         'Transformamos processos manuais em sistemas eficientes. Criamos soluções digitais que reduzem retrabalho, conectam dados e acompanham o crescimento do seu negócio.',
     },
     {
-      id: 'servicos',
+      id: 'servicos-ti-resumo',
       icon: 'layers',
       title: 'SERVIÇOS DE TI',
       description:
@@ -137,41 +170,128 @@ export const whatWeDoContent: WhatWeDoContent = {
 } as const;
 
 export const portfolioContent: PortfolioContent = {
-  title: 'Conheça os projetos do ecossistema NWBSOFT',
+  eyebrow: 'SOFTWARE · FAMÍLIA IZI',
+  title: 'Conheça as soluções da família izi',
+  subtitle:
+    'Sistemas desenvolvidos para funcionar de maneira independente e simplificar os processos do dia a dia, com possibilidade de integração futura.',
   products: [
     {
-      id: 'ptrp',
+      id: 'izirp',
       icon: 'clock',
-      name: 'PTRP',
-      description: 'Gestão de ponto eletrônico.',
+      name: 'iziRP',
+      category: 'Gestão de ponto eletrônico',
+      description: 'Registro, tratamento, apuração e acompanhamento da jornada de trabalho.',
     },
     {
-      id: 'contratohub',
-      icon: 'file-text',
-      name: 'ContratoHub',
-      description: 'Gestão de contratos digitais.',
-    },
-    {
-      id: 'centraldesk',
+      id: 'izihelp',
       icon: 'headphones',
-      name: 'CentralDesk',
-      description: 'Atendimento por chamados.',
+      name: 'iziHelp',
+      category: 'Gestão de chamados e atendimento',
+      description:
+        'Organização de solicitações, acompanhamento de atendimentos e rastreabilidade de demandas.',
     },
     {
-      id: 'base-conhecimento',
+      id: 'izicontract',
+      icon: 'file-text',
+      name: 'iziContract',
+      category: 'Gestão de contratos digitais',
+      description:
+        'Criação, acompanhamento, formalização e assinatura de contratos digitais.',
+    },
+    {
+      id: 'izibook',
       icon: 'book-open',
-      name: 'Base de Conhecimento',
-      description: 'Gestão de conhecimento e procedimentos.',
+      name: 'iziBook',
+      category: 'Gestão do conhecimento',
+      description: 'Organização e compartilhamento de artigos, procedimentos e orientações.',
     },
     {
-      id: 'propostas',
+      id: 'izisale',
       icon: 'bar-chart',
-      name: 'Propostas',
-      description: 'Elaboração e gestão de propostas comerciais.',
+      name: 'iziSale',
+      category: 'Propostas comerciais',
+      description: 'Elaboração, apresentação e acompanhamento de propostas e negociações.',
     },
   ],
   availabilityNotice:
-    'As soluções apresentadas estão em diferentes etapas de desenvolvimento e planejamento. Sua disponibilidade comercial será comunicada futuramente.',
+    'As soluções da família izi estão em diferentes etapas de desenvolvimento e planejamento. Sua disponibilidade comercial será comunicada futuramente.',
+} as const;
+
+export const servicesContent: ServicesContent = {
+  eyebrow: 'SERVIÇOS DE TI',
+  title: 'NWB Services',
+  subtitle:
+    'Divisão dedicada a pequenas empresas que precisam de apoio tecnológico próximo, organizado e preventivo — mesmo sem um departamento próprio de TI.',
+  areas: [
+    {
+      id: 'suporte-tecnico',
+      icon: 'headset',
+      title: 'Suporte técnico',
+      description:
+        'Auxílio na resolução de problemas em computadores, periféricos, sistemas, aplicativos e ferramentas de trabalho.',
+    },
+    {
+      id: 'manutencao-preventiva',
+      icon: 'shield-check',
+      title: 'Manutenção preventiva',
+      description:
+        'Verificações periódicas das estações de trabalho para acompanhar atualizações, armazenamento e saúde do ambiente.',
+    },
+    {
+      id: 'infraestrutura-ti',
+      icon: 'network',
+      title: 'Infraestrutura de TI',
+      description:
+        'Apoio relacionado a redes, conectividade, equipamentos e organização do ambiente tecnológico.',
+    },
+    {
+      id: 'seguranca-backups',
+      icon: 'lock',
+      title: 'Segurança e backups',
+      description:
+        'Orientação e apoio na adoção de boas práticas de segurança digital, proteção de dados e rotinas de backup.',
+    },
+    {
+      id: 'apoio-tecnologico',
+      icon: 'compass',
+      title: 'Apoio tecnológico empresarial',
+      description:
+        'Orientação sobre ferramentas, organização de recursos e intermediação técnica com fornecedores.',
+    },
+  ],
+  availabilityNotice:
+    'Modelo de atendimento recorrente em estruturação, com chamados, atendimento remoto autorizado e histórico rastreável. Planos, escopo e disponibilidade comercial serão comunicados futuramente.',
+} as const;
+
+export const aboutContent: AboutContent = {
+  eyebrow: 'SOBRE A NWBSOFT',
+  title: 'Sobre a NWBSOFT',
+  intro:
+    'A NWBSOFT desenvolve softwares e oferece apoio tecnológico para empresas que buscam mais controle, agilidade e estabilidade no dia a dia. Unimos capacidade de desenvolvimento com experiência real em sustentação de sistemas, conectando tecnologia e negócio sem complicação.',
+  pillarsHeading: 'O que sustenta a nossa entrega:',
+  pillars: [
+    {
+      id: 'ambientes-criticos',
+      icon: 'server',
+      title: 'Vivência em ambientes críticos',
+      description:
+        'Bagagem em suporte avançado, investigação de falhas, redes, bancos de dados e análise de causa raiz em operações corporativas exigentes.',
+    },
+    {
+      id: 'atuacao-ponta-a-ponta',
+      icon: 'workflow',
+      title: 'Atuação ponta a ponta',
+      description:
+        'Domínio do ciclo completo — do desenvolvimento e implantação de sistemas até o treinamento de usuários e suporte contínuo.',
+    },
+    {
+      id: 'gestao-previsibilidade',
+      icon: 'line-chart',
+      title: 'Gestão e previsibilidade',
+      description:
+        'Trabalho orientado por SLAs, documentação técnica, indicadores de desempenho e melhoria contínua para eliminar problemas recorrentes.',
+    },
+  ],
 } as const;
 
 export const contactCtaContent: ContactCtaContent = {
@@ -187,18 +307,18 @@ export const footerContent: FooterContent = {
     {
       heading: 'Soluções',
       links: [
-        { label: 'Projetos do Ecossistema', href: '#solucoes' },
+        { label: 'Família izi', href: '#solucoes' },
         { label: 'Desenvolvimento de software', href: '#desenvolvimento-software' },
       ],
     },
     {
       heading: 'Serviços',
-      links: [{ label: 'Serviços de TI', href: '#servicos' }],
+      links: [{ label: 'NWB Services', href: '#servicos' }],
     },
     {
       heading: 'Sobre',
       links: [
-        { label: 'A NWBSOFT', href: '#sobre' },
+        { label: 'Sobre a NWBSOFT', href: '#sobre' },
         { label: 'Contato', href: '#contato' },
       ],
     },

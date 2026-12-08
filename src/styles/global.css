@@ -65,6 +65,15 @@ html {
   border: 0;
 }
 
+.section-eyebrow {
+  margin-bottom: 0.5rem;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-teal-primary);
+}
+
 .section-accent {
   width: 36px;
   height: 2px;

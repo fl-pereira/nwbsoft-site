@@ -4,18 +4,20 @@ Landing page institucional da NWBSOFT (execução local — versão Alpha).
 
 ## Escopo implementado (Alpha)
 
-- **Header:** barra fixa clara com wordmark `NWBSOFT`, âncoras reais (`Soluções`, `Serviços`, `Sobre`, `Contato`), menu mobile acessível e ações provisórias (`Suporte`, `Área do Cliente`) sem URLs fictícias.
-- **Hero:** composição em duas colunas com fundo grafite/teal estático e cartão translúcido com `backdrop-filter` e fallback sólido.
-- **WhatWeDo:** seção aberta com duas frentes (`Desenvolvimento de software` e `Serviços de TI` em estruturação).
-- **Portfolio:** 5 cards do ecossistema (`PTRP`, `ContratoHub`, `CentralDesk`, `Base de Conhecimento`, `Propostas`) com borda uniforme (`NWB-UI-001`) e aviso discreto de disponibilidade futura.
-- **ContactCTA:** faixa clara de chamada (`Vamos conversar?`) com botão provisório acessível.
+- **Header:** barra fixa clara com wordmark `NWBSOFT`, âncoras distintas (`Soluções` → `#solucoes`, `Serviços` → `#servicos`, `Sobre` → `#sobre`, `Contato` → `#contato`), menu mobile acessível e ações provisórias (`Suporte`, `Área do Cliente`) sem URLs fictícias.
+- **Hero:** composição em duas colunas com fundo grafite/teal estático e cartão translúcido (`NWBSOFT` / `OTIMIZE`) com `backdrop-filter` e fallback sólido.
+- **WhatWeDo (`#visao-geral`):** seção aberta com as duas frentes (`DESENVOLVIMENTO DE SOFTWARE` e `SERVIÇOS DE TI`).
+- **Portfolio (`#solucoes`):** família **izi** com os 5 produtos (`iziRP`, `iziHelp`, `iziContract`, `iziBook`, `iziSale`), borda uniforme (`NWB-UI-001`) e aviso de disponibilidade futura.
+- **Services (`#servicos`):** divisão **NWB Services** com as 5 áreas planejadas em estruturação (`Suporte técnico`, `Manutenção preventiva`, `Infraestrutura de TI`, `Segurança e backups`, `Apoio tecnológico empresarial`) e aviso de modelo recorrente em estruturação.
+- **About (`#sobre`):** seção **Sobre a NWBSOFT** com posicionamento institucional e os 3 pilares (`Vivência em ambientes críticos`, `Atuação ponta a ponta`, `Gestão e previsibilidade`).
+- **ContactCTA (`#contato`):** faixa clara de chamada (`Vamos conversar?`) com botão provisório acessível.
 - **Footer:** rodapé minimalista com âncoras internas reais e ano dinâmico.
 
 ## Estrutura de código
 
 ```text
 src/
-├── components/   # Header, Hero, WhatWeDo, Portfolio, ContactCTA, Footer
+├── components/   # Header, Hero, WhatWeDo, Portfolio, Services, About, ContactCTA, Footer
 ├── content/      # siteContent.ts (textos e links centralizados)
 ├── hooks/        # useRevealOnScroll.ts (IntersectionObserver + prefers-reduced-motion)
 ├── styles/       # tokens.css, reset.css, global.css

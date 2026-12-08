@@ -1,8 +1,10 @@
+import { About } from './components/About';
 import { ContactCTA } from './components/ContactCTA';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { Portfolio } from './components/Portfolio';
+import { Services } from './components/Services';
 import { WhatWeDo } from './components/WhatWeDo';
 import './App.css';
 
@@ -19,6 +21,8 @@ export function App() {
         <Hero />
         <WhatWeDo />
         <Portfolio />
+        <Services />
+        <About />
         <ContactCTA />
       </main>
 
