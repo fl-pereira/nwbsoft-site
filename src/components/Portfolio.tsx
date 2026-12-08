@@ -22,7 +22,7 @@ export function Portfolio() {
   const { ref, revealState } = useRevealOnScroll<HTMLDivElement>();
 
   return (
-    <section id="solucoes" className="portfolio" aria-labelledby="portfolio-heading">
+    <section id="familia-izi" className="portfolio" aria-labelledby="portfolio-heading">
       <div className="container" ref={ref} data-reveal={revealState}>
         <div className="portfolio__header">
           <p className="section-eyebrow">{portfolioContent.eyebrow}</p>

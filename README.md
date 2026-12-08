@@ -6,9 +6,9 @@ Landing page institucional da NWBSOFT (execução local — versão Alpha).
 
 - **Header:** barra fixa clara com wordmark `NWBSOFT`, âncoras distintas (`Soluções` → `#solucoes`, `Serviços` → `#servicos`, `Sobre` → `#sobre`, `Contato` → `#contato`), menu mobile acessível e ações provisórias (`Suporte`, `Área do Cliente`) sem URLs fictícias.
 - **Hero:** composição em duas colunas com fundo grafite/teal estático e cartão translúcido (`NWBSOFT` / `OTIMIZE`) com `backdrop-filter` e fallback sólido.
-- **WhatWeDo (`#visao-geral`):** seção aberta com as duas frentes (`DESENVOLVIMENTO DE SOFTWARE` e `SERVIÇOS DE TI`).
-- **Portfolio (`#solucoes`):** família **izi** com os 5 produtos (`iziRP`, `iziHelp`, `iziContract`, `iziBook`, `iziSale`), borda uniforme (`NWB-UI-001`) e aviso de disponibilidade futura.
-- **Services (`#servicos`):** divisão **NWB Services** com as 5 áreas planejadas em estruturação (`Suporte técnico`, `Manutenção preventiva`, `Infraestrutura de TI`, `Segurança e backups`, `Apoio tecnológico empresarial`) e aviso de modelo recorrente em estruturação.
+- **WhatWeDo (`#solucoes`):** seção aberta com as duas frentes (`DESENVOLVIMENTO DE SOFTWARE` e `SERVIÇOS DE TI`).
+- **Portfolio (`#familia-izi`):** família **izi** com os 5 produtos (`iziRP`, `iziHelp`, `iziContract`, `iziBook`, `iziSale`), borda uniforme (`NWB-UI-001`) e aviso de disponibilidade futura.
+- **Services (`#servicos`):** divisão **NWB Services** com as 6 áreas planejadas em estruturação (`Suporte técnico`, `Manutenção preventiva`, `Infraestrutura de TI`, `Segurança e backups`, `Apoio tecnológico empresarial`, `Gestão de sistemas empresariais`) e aviso de modelo recorrente em estruturação.
 - **About (`#sobre`):** seção **Sobre a NWBSOFT** com posicionamento institucional e os 3 pilares (`Vivência em ambientes críticos`, `Atuação ponta a ponta`, `Gestão e previsibilidade`).
 - **ContactCTA (`#contato`):** faixa clara de chamada (`Vamos conversar?`) com botão provisório acessível.
 - **Footer:** rodapé minimalista com âncoras internas reais e ano dinâmico.

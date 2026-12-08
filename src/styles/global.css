@@ -1,19 +1,22 @@
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-height) + 1rem);
 }
 
 [id] {
   scroll-margin-top: calc(var(--header-height) + 1rem);
 }
 
-@media (max-width: 920px) {
-  html {
-    scroll-padding-top: calc(var(--header-height-mobile) + 1rem);
-  }
+section[id] {
+  scroll-margin-top: var(--header-height);
+}
 
+@media (max-width: 920px) {
   [id] {
     scroll-margin-top: calc(var(--header-height-mobile) + 1rem);
+  }
+
+  section[id] {
+    scroll-margin-top: var(--header-height-mobile);
   }
 }
 

@@ -1,4 +1,4 @@
-import { Compass, Headset, Lock, Network, ShieldCheck } from 'lucide-react';
+import { Compass, Headset, Lock, Network, ShieldCheck, Workflow } from 'lucide-react';
 import { servicesContent, type ServiceArea } from '../content/siteContent';
 import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
 import './Services.css';
@@ -15,6 +15,8 @@ function ServiceIcon({ icon }: { icon: ServiceArea['icon'] }) {
       return <Lock size={20} strokeWidth={1.6} aria-hidden="true" />;
     case 'compass':
       return <Compass size={20} strokeWidth={1.6} aria-hidden="true" />;
+    case 'workflow':
+      return <Workflow size={20} strokeWidth={1.6} aria-hidden="true" />;
   }
 }
 

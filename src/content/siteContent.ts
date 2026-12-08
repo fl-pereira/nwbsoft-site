@@ -54,7 +54,7 @@ export interface PortfolioContent {
 
 export interface ServiceArea {
   id: string;
-  icon: 'headset' | 'shield-check' | 'network' | 'lock' | 'compass';
+  icon: 'headset' | 'shield-check' | 'network' | 'lock' | 'compass' | 'workflow';
   title: string;
   description: string;
 }
@@ -258,6 +258,13 @@ export const servicesContent: ServicesContent = {
       description:
         'Orientação sobre ferramentas, organização de recursos e intermediação técnica com fornecedores.',
     },
+    {
+      id: 'gestao-sistemas-empresariais',
+      icon: 'workflow',
+      title: 'Gestão de sistemas empresariais',
+      description:
+        'Acompanhamento contínuo dos sistemas que sustentam a operação da empresa, garantindo estabilidade, integrações e uso adequado no dia a dia.',
+    },
   ],
   availabilityNotice:
     'Modelo de atendimento recorrente em estruturação, com chamados, atendimento remoto autorizado e histórico rastreável. Planos, escopo e disponibilidade comercial serão comunicados futuramente.',
@@ -307,7 +314,7 @@ export const footerContent: FooterContent = {
     {
       heading: 'Soluções',
       links: [
-        { label: 'Família izi', href: '#solucoes' },
+        { label: 'Família izi', href: '#familia-izi' },
         { label: 'Desenvolvimento de software', href: '#desenvolvimento-software' },
       ],
     },

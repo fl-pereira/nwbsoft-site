@@ -64,12 +64,14 @@ describe('NWBSOFT Institucional Alpha — Comunicação e Seções Completas', (
     ).toBeInTheDocument();
   });
 
-  it('renderiza WhatWeDo em composição aberta com as duas frentes atualizadas', () => {
+  it('renderiza WhatWeDo (#solucoes) em composição aberta com as duas frentes atualizadas', () => {
     render(<App />);
 
-    expect(
-      screen.getByRole('heading', { level: 2, name: 'Soluções de software e serviços de TI' }),
-    ).toBeInTheDocument();
+    const whatWeDoHeading = screen.getByRole('heading', {
+      level: 2,
+      name: 'Soluções de software e serviços de TI',
+    });
+    expect(whatWeDoHeading.closest('section')).toHaveAttribute('id', 'solucoes');
     expect(
       screen.getByRole('heading', { level: 3, name: 'DESENVOLVIMENTO DE SOFTWARE' }),
     ).toBeInTheDocument();
@@ -86,7 +88,7 @@ describe('NWBSOFT Institucional Alpha — Comunicação e Seções Completas', (
     ).toBeInTheDocument();
   });
 
-  it('renderiza Portfolio (#solucoes) com os 5 produtos da família izi e respeita restrições comerciais', () => {
+  it('renderiza Portfolio (#familia-izi) com os 5 produtos da família izi e respeita restrições comerciais', () => {
     render(<App />);
 
     const portfolioHeading = screen.getByRole('heading', {
@@ -94,7 +96,7 @@ describe('NWBSOFT Institucional Alpha — Comunicação e Seções Completas', (
       name: 'Conheça as soluções da família izi',
     });
     const section = portfolioHeading.closest('section');
-    expect(section).toHaveAttribute('id', 'solucoes');
+    expect(section).toHaveAttribute('id', 'familia-izi');
 
     const cards = within(section!).getAllByRole('article');
     expect(cards).toHaveLength(5);
@@ -122,7 +124,7 @@ describe('NWBSOFT Institucional Alpha — Comunicação e Seções Completas', (
     expect(screen.queryByRole('heading', { name: /Suporte Remoto/i })).not.toBeInTheDocument();
   });
 
-  it('renderiza seção Services (#servicos) dedicada à NWB Services com as 5 frentes planejadas', () => {
+  it('renderiza seção Services (#servicos) dedicada à NWB Services com as 6 frentes planejadas', () => {
     render(<App />);
 
     const heading = screen.getByRole('heading', { level: 2, name: 'NWB Services' });
@@ -130,7 +132,7 @@ describe('NWBSOFT Institucional Alpha — Comunicação e Seções Completas', (
     expect(section).toHaveAttribute('id', 'servicos');
 
     const cards = within(section!).getAllByRole('article');
-    expect(cards).toHaveLength(5);
+    expect(cards).toHaveLength(6);
 
     for (const areaTitle of [
       'Suporte técnico',
@@ -138,11 +140,18 @@ describe('NWBSOFT Institucional Alpha — Comunicação e Seções Completas', (
       'Infraestrutura de TI',
       'Segurança e backups',
       'Apoio tecnológico empresarial',
+      'Gestão de sistemas empresariais',
     ]) {
       expect(
         within(section!).getByRole('heading', { level: 3, name: areaTitle }),
       ).toBeInTheDocument();
     }
+
+    expect(
+      within(section!).getByText(
+        'Acompanhamento contínuo dos sistemas que sustentam a operação da empresa, garantindo estabilidade, integrações e uso adequado no dia a dia.',
+      ),
+    ).toBeInTheDocument();
 
     expect(
       within(section!).getByText(/Modelo de atendimento recorrente em estruturação/),
