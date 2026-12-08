@@ -101,15 +101,36 @@ describe('NWBSOFT Institucional Alpha — Comunicação e Seções Completas', (
     const cards = within(section!).getAllByRole('article');
     expect(cards).toHaveLength(5);
 
-    for (const [name, category] of [
-      ['iziRP', 'Gestão de ponto eletrônico'],
-      ['iziHelp', 'Gestão de chamados e atendimento'],
-      ['iziContract', 'Gestão de contratos digitais'],
-      ['iziBook', 'Gestão do conhecimento'],
-      ['iziSale', 'Propostas comerciais'],
+    for (const [name, category, description] of [
+      [
+        'iziRP',
+        'Gestão de ponto eletrônico',
+        'Registro, tratamento, apuração e acompanhamento da jornada de trabalho.',
+      ],
+      [
+        'iziHelp',
+        'Gestão de chamados',
+        'Abertura, organização, acompanhamento e histórico de atendimentos.',
+      ],
+      [
+        'iziContract',
+        'Gestão de contratos digitais',
+        'Criação, controle, formalização e assinatura de contratos digitais.',
+      ],
+      [
+        'iziBook',
+        'Gestão do conhecimento',
+        'Organização e compartilhamento de artigos, procedimentos e orientações.',
+      ],
+      [
+        'iziSale',
+        'Gestão de propostas',
+        'Criação, envio, apresentação e acompanhamento de propostas comerciais.',
+      ],
     ]) {
       expect(within(section!).getByRole('heading', { level: 3, name })).toBeInTheDocument();
       expect(within(section!).getByText(category)).toBeInTheDocument();
+      expect(within(section!).getByText(description)).toBeInTheDocument();
     }
 
     expect(

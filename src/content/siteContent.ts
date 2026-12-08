@@ -186,17 +186,15 @@ export const portfolioContent: PortfolioContent = {
       id: 'izihelp',
       icon: 'headphones',
       name: 'iziHelp',
-      category: 'Gestão de chamados e atendimento',
-      description:
-        'Organização de solicitações, acompanhamento de atendimentos e rastreabilidade de demandas.',
+      category: 'Gestão de chamados',
+      description: 'Abertura, organização, acompanhamento e histórico de atendimentos.',
     },
     {
       id: 'izicontract',
       icon: 'file-text',
       name: 'iziContract',
       category: 'Gestão de contratos digitais',
-      description:
-        'Criação, acompanhamento, formalização e assinatura de contratos digitais.',
+      description: 'Criação, controle, formalização e assinatura de contratos digitais.',
     },
     {
       id: 'izibook',
@@ -209,8 +207,8 @@ export const portfolioContent: PortfolioContent = {
       id: 'izisale',
       icon: 'bar-chart',
       name: 'iziSale',
-      category: 'Propostas comerciais',
-      description: 'Elaboração, apresentação e acompanhamento de propostas e negociações.',
+      category: 'Gestão de propostas',
+      description: 'Criação, envio, apresentação e acompanhamento de propostas comerciais.',
     },
   ],
   availabilityNotice:
