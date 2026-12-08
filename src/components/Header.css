@@ -82,6 +82,10 @@
     color var(--transition-fast);
 }
 
+a.site-header__btn {
+  cursor: pointer;
+}
+
 .site-header__btn--outline {
   background-color: var(--color-surface);
   border-color: var(--color-border-control);

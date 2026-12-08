@@ -7,7 +7,8 @@ export interface HeaderActionItem {
   id: 'suporte' | 'area-cliente' | 'contato';
   label: string;
   variant: 'outline' | 'primary';
-  available: false;
+  available: boolean;
+  href?: string;
   statusMessage: string;
 }
 
@@ -21,6 +22,50 @@ export interface HeroContent {
     title: string;
     description: string;
   };
+}
+
+export interface WhatWeDoPillar {
+  id: string;
+  icon: 'monitor' | 'layers';
+  title: string;
+  description: string;
+}
+
+export interface WhatWeDoContent {
+  title: string;
+  pillars: readonly WhatWeDoPillar[];
+}
+
+export interface PortfolioProduct {
+  id: string;
+  icon: 'clock' | 'file-text' | 'headphones' | 'book-open' | 'bar-chart';
+  name: string;
+  description: string;
+}
+
+export interface PortfolioContent {
+  title: string;
+  products: readonly PortfolioProduct[];
+  availabilityNotice: string;
+}
+
+export interface ContactCtaContent {
+  title: string;
+  description: string;
+  ctaLabel: string;
+  statusMessage: string;
+}
+
+export interface FooterColumn {
+  heading: string;
+  links: readonly NavLinkItem[];
+}
+
+export interface FooterContent {
+  tagline: string;
+  columns: readonly FooterColumn[];
+  rightsText: string;
+  statusNote: string;
 }
 
 export const siteBrand = {
@@ -53,8 +98,9 @@ export const headerActions: readonly HeaderActionItem[] = [
     id: 'contato',
     label: 'Contato',
     variant: 'primary',
-    available: false,
-    statusMessage: 'Canal comercial oficial em definição.',
+    available: true,
+    href: '#contato',
+    statusMessage: 'Ir para a seção de contato.',
   },
 ] as const;
 
@@ -68,4 +114,94 @@ export const heroContent: HeroContent = {
     title: 'Software.',
     description: 'Tecnologia pensada para simplificar processos.',
   },
+} as const;
+
+export const whatWeDoContent: WhatWeDoContent = {
+  title: 'Soluções de software e serviços de TI',
+  pillars: [
+    {
+      id: 'desenvolvimento-software',
+      icon: 'monitor',
+      title: 'Desenvolvimento de software',
+      description: 'Criamos soluções digitais para organizar, automatizar e integrar processos.',
+    },
+    {
+      id: 'servicos',
+      icon: 'layers',
+      title: 'Serviços de TI',
+      description:
+        'Estamos estruturando serviços de suporte, atendimento por chamados e apoio tecnológico para empresas.',
+    },
+  ],
+} as const;
+
+export const portfolioContent: PortfolioContent = {
+  title: 'Conheça os projetos do ecossistema NWBSOFT',
+  products: [
+    {
+      id: 'ptrp',
+      icon: 'clock',
+      name: 'PTRP',
+      description: 'Gestão de ponto eletrônico.',
+    },
+    {
+      id: 'contratohub',
+      icon: 'file-text',
+      name: 'ContratoHub',
+      description: 'Gestão de contratos digitais.',
+    },
+    {
+      id: 'centraldesk',
+      icon: 'headphones',
+      name: 'CentralDesk',
+      description: 'Atendimento por chamados.',
+    },
+    {
+      id: 'base-conhecimento',
+      icon: 'book-open',
+      name: 'Base de Conhecimento',
+      description: 'Gestão de conhecimento e procedimentos.',
+    },
+    {
+      id: 'propostas',
+      icon: 'bar-chart',
+      name: 'Propostas',
+      description: 'Elaboração e gestão de propostas comerciais.',
+    },
+  ],
+  availabilityNotice:
+    'As soluções apresentadas estão em diferentes etapas de desenvolvimento e planejamento. Sua disponibilidade comercial será comunicada futuramente.',
+} as const;
+
+export const contactCtaContent: ContactCtaContent = {
+  title: 'Vamos conversar?',
+  description: 'Conte sua necessidade e veja como a NWBSOFT pode ajudar.',
+  ctaLabel: 'Fale com a NWBSOFT',
+  statusMessage: 'Canal comercial oficial em definição.',
+} as const;
+
+export const footerContent: FooterContent = {
+  tagline: 'Soluções de software e serviços de TI.',
+  columns: [
+    {
+      heading: 'Soluções',
+      links: [
+        { label: 'Projetos do Ecossistema', href: '#solucoes' },
+        { label: 'Desenvolvimento de software', href: '#desenvolvimento-software' },
+      ],
+    },
+    {
+      heading: 'Serviços',
+      links: [{ label: 'Serviços de TI', href: '#servicos' }],
+    },
+    {
+      heading: 'Sobre',
+      links: [
+        { label: 'A NWBSOFT', href: '#sobre' },
+        { label: 'Contato', href: '#contato' },
+      ],
+    },
+  ],
+  rightsText: 'NWBSOFT. Todos os direitos reservados.',
+  statusNote: 'Site institucional em desenvolvimento — versão Alpha.',
 } as const;

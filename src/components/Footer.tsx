@@ -1,0 +1,47 @@
+import { footerContent, siteBrand } from '../content/siteContent';
+import './Footer.css';
+
+export function Footer() {
+  const currentYear = new Date().getFullYear();
+
+  return (
+    <footer className="site-footer">
+      <div className="container">
+        <div className="site-footer__top">
+          <div className="site-footer__brand-col">
+            <a href={siteBrand.homeHref} className="site-footer__brand">
+              {siteBrand.name}
+            </a>
+            <p className="site-footer__tagline">{footerContent.tagline}</p>
+          </div>
+
+          <div className="site-footer__divider" aria-hidden="true" />
+
+          <div className="site-footer__columns">
+            {footerContent.columns.map((column) => (
+              <div key={column.heading} className="site-footer__column">
+                <h2 className="site-footer__col-heading">{column.heading}</h2>
+                <ul className="site-footer__link-list">
+                  {column.links.map((link) => (
+                    <li key={link.label}>
+                      <a href={link.href} className="site-footer__link">
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="site-footer__bottom">
+          <p className="site-footer__copyright">
+            © {currentYear} {footerContent.rightsText}
+          </p>
+          <p className="site-footer__status">{footerContent.statusNote}</p>
+        </div>
+      </div>
+    </footer>
+  );
+}

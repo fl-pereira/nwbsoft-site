@@ -1,15 +1,20 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../App';
 
-describe('NWBSOFT Institucional Alpha — Header e Hero', () => {
-  it('renderiza estrutura semântica com header, navegação principal, main e um único h1', () => {
+describe('NWBSOFT Institucional Alpha — Página Completa', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('renderiza estrutura semântica com header, main, footer e um único h1', () => {
     render(<App />);
 
     expect(screen.getByRole('banner')).toBeInTheDocument();
     expect(screen.getByRole('navigation', { name: 'Navegação principal' })).toBeInTheDocument();
     expect(screen.getByRole('main')).toBeInTheDocument();
+    expect(screen.getByRole('contentinfo')).toBeInTheDocument();
 
     const headings = screen.getAllByRole('heading', { level: 1 });
     expect(headings).toHaveLength(1);
@@ -17,7 +22,7 @@ describe('NWBSOFT Institucional Alpha — Header e Hero', () => {
     expect(headings[0]).toHaveTextContent('SUA ROTINA');
   });
 
-  it('exibe marca, âncoras e ações sem destinos fictícios no Header', () => {
+  it('exibe marca, âncoras reais e ações sem destinos fictícios no Header', () => {
     render(<App />);
 
     const header = screen.getByRole('banner');
@@ -29,11 +34,14 @@ describe('NWBSOFT Institucional Alpha — Header e Hero', () => {
     expect(within(nav).getByRole('link', { name: 'Serviços' })).toHaveAttribute('href', '#servicos');
     expect(within(nav).getByRole('link', { name: 'Sobre' })).toHaveAttribute('href', '#sobre');
 
-    for (const label of ['Suporte', 'Área do Cliente', 'Contato']) {
+    for (const label of ['Suporte', 'Área do Cliente']) {
       const actionButton = within(header).getByRole('button', { name: label });
       expect(actionButton).toHaveAttribute('aria-disabled', 'true');
       expect(actionButton).not.toHaveAttribute('href');
     }
+
+    const contactLink = within(header).getByRole('link', { name: 'Contato' });
+    expect(contactLink).toHaveAttribute('href', '#contato');
   });
 
   it('exibe conteúdo do Hero e cartão de vidro fiel à Alpha', () => {
@@ -56,6 +64,112 @@ describe('NWBSOFT Institucional Alpha — Header e Hero', () => {
     ).toBeInTheDocument();
   });
 
+  it('renderiza WhatWeDo em composição aberta com as duas frentes e âncoras', () => {
+    render(<App />);
+
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'Soluções de software e serviços de TI' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 3, name: 'Desenvolvimento de software' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        'Criamos soluções digitais para organizar, automatizar e integrar processos.',
+      ),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 3, name: 'Serviços de TI' })).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        'Estamos estruturando serviços de suporte, atendimento por chamados e apoio tecnológico para empresas.',
+      ),
+    ).toBeInTheDocument();
+  });
+
+  it('renderiza Portfolio com exatamente os 5 produtos da Alpha, PTRP corrigido e aviso discreto', () => {
+    render(<App />);
+
+    const portfolioHeading = screen.getByRole('heading', {
+      level: 2,
+      name: 'Conheça os projetos do ecossistema NWBSOFT',
+    });
+    const section = portfolioHeading.closest('section');
+    expect(section).not.toBeNull();
+
+    const cards = within(section!).getAllByRole('article');
+    expect(cards).toHaveLength(5);
+
+    expect(within(section!).getByRole('heading', { level: 3, name: 'PTRP' })).toBeInTheDocument();
+    expect(within(section!).getByText('Gestão de ponto eletrônico.')).toBeInTheDocument();
+    expect(
+      within(section!).getByRole('heading', { level: 3, name: 'ContratoHub' }),
+    ).toBeInTheDocument();
+    expect(within(section!).getByText('Gestão de contratos digitais.')).toBeInTheDocument();
+    expect(
+      within(section!).getByRole('heading', { level: 3, name: 'CentralDesk' }),
+    ).toBeInTheDocument();
+    expect(within(section!).getByText('Atendimento por chamados.')).toBeInTheDocument();
+    expect(
+      within(section!).getByRole('heading', { level: 3, name: 'Base de Conhecimento' }),
+    ).toBeInTheDocument();
+    expect(
+      within(section!).getByText('Gestão de conhecimento e procedimentos.'),
+    ).toBeInTheDocument();
+    expect(
+      within(section!).getByRole('heading', { level: 3, name: 'Propostas' }),
+    ).toBeInTheDocument();
+    expect(
+      within(section!).getByText('Elaboração e gestão de propostas comerciais.'),
+    ).toBeInTheDocument();
+
+    expect(
+      within(section!).getByText(
+        'As soluções apresentadas estão em diferentes etapas de desenvolvimento e planejamento. Sua disponibilidade comercial será comunicada futuramente.',
+      ),
+    ).toBeInTheDocument();
+
+    expect(screen.queryByText(/NWB Core/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/NWBSOFT AI/i)).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: /Suporte Remoto/i })).not.toBeInTheDocument();
+  });
+
+  it('renderiza ContactCTA com botão provisório acessível sem destino fictício', () => {
+    render(<App />);
+
+    expect(screen.getByRole('heading', { level: 2, name: 'Vamos conversar?' })).toBeInTheDocument();
+    expect(
+      screen.getByText('Conte sua necessidade e veja como a NWBSOFT pode ajudar.'),
+    ).toBeInTheDocument();
+
+    const ctaButton = screen.getByRole('button', { name: 'Fale com a NWBSOFT' });
+    expect(ctaButton).toHaveAttribute('aria-disabled', 'true');
+    expect(ctaButton).not.toHaveAttribute('href');
+  });
+
+  it('renderiza Footer minimalista com ano dinâmico e sem links ou políticas fictícias', () => {
+    render(<App />);
+
+    const footer = screen.getByRole('contentinfo');
+    const currentYear = new Date().getFullYear();
+
+    expect(within(footer).getByText(new RegExp(`© ${currentYear} NWBSOFT`))).toBeInTheDocument();
+    expect(within(footer).queryByText(/Política de Privacidade/i)).not.toBeInTheDocument();
+    expect(within(footer).queryByText(/Termos de Uso/i)).not.toBeInTheDocument();
+  });
+
+  it('garante que todas as âncoras internas (#...) apontam para IDs reais no DOM', () => {
+    render(<App />);
+
+    const links = Array.from(document.querySelectorAll('a[href^="#"]'));
+    expect(links.length).toBeGreaterThan(0);
+
+    for (const link of links) {
+      const targetId = link.getAttribute('href')?.slice(1);
+      expect(targetId).toBeTruthy();
+      expect(document.getElementById(targetId!)).not.toBeNull();
+    }
+  });
+
   it('abre e fecha o menu mobile de forma acessível inclusive com Escape', async () => {
     const user = userEvent.setup();
     render(<App />);
@@ -74,14 +188,23 @@ describe('NWBSOFT Institucional Alpha — Header e Hero', () => {
     expect(screen.queryByRole('navigation', { name: 'Navegação mobile' })).not.toBeInTheDocument();
   });
 
-  it('não renderiza seções fora do escopo da primeira entrega incremental', () => {
-    render(<App />);
+  it('respeita prefers-reduced-motion mantendo seções visíveis', () => {
+    vi.stubGlobal(
+      'matchMedia',
+      vi.fn().mockImplementation((query: string) => ({
+        matches: query === '(prefers-reduced-motion: reduce)',
+        media: query,
+        onchange: null,
+        addListener: vi.fn(),
+        removeListener: vi.fn(),
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+        dispatchEvent: vi.fn(),
+      })),
+    );
 
-    expect(screen.queryByText('Soluções de software e serviços de TI')).not.toBeInTheDocument();
-    expect(
-      screen.queryByText('Conheça os projetos do ecossistema NWBSOFT'),
-    ).not.toBeInTheDocument();
-    expect(screen.queryByText('Vamos conversar?')).not.toBeInTheDocument();
-    expect(screen.queryByRole('contentinfo')).not.toBeInTheDocument();
+    const { container } = render(<App />);
+    const pendingNodes = container.querySelectorAll('[data-reveal="pending"]');
+    expect(pendingNodes).toHaveLength(0);
   });
 });

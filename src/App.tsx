@@ -1,5 +1,9 @@
+import { ContactCTA } from './components/ContactCTA';
+import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
+import { Portfolio } from './components/Portfolio';
+import { WhatWeDo } from './components/WhatWeDo';
 import './App.css';
 
 export function App() {
@@ -13,7 +17,12 @@ export function App() {
 
       <main id="main-content" className="site-main" tabIndex={-1}>
         <Hero />
+        <WhatWeDo />
+        <Portfolio />
+        <ContactCTA />
       </main>
+
+      <Footer />
     </div>
   );
 }

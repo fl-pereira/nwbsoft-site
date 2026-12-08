@@ -50,18 +50,28 @@ export function Header() {
           <span className="site-header__divider" aria-hidden="true" />
 
           <div className="site-header__actions">
-            {headerActions.map((action) => (
-              <button
-                key={action.id}
-                type="button"
-                className={`site-header__btn site-header__btn--${action.variant}`}
-                aria-disabled="true"
-                title={action.statusMessage}
-                onClick={(event) => event.preventDefault()}
-              >
-                {action.label}
-              </button>
-            ))}
+            {headerActions.map((action) =>
+              action.available && action.href ? (
+                <a
+                  key={action.id}
+                  href={action.href}
+                  className={`site-header__btn site-header__btn--${action.variant}`}
+                >
+                  {action.label}
+                </a>
+              ) : (
+                <button
+                  key={action.id}
+                  type="button"
+                  className={`site-header__btn site-header__btn--${action.variant}`}
+                  aria-disabled="true"
+                  title={action.statusMessage}
+                  onClick={(event) => event.preventDefault()}
+                >
+                  {action.label}
+                </button>
+              ),
+            )}
           </div>
         </div>
 
@@ -101,18 +111,29 @@ export function Header() {
             </nav>
 
             <div className="site-header__mobile-actions">
-              {headerActions.map((action) => (
-                <button
-                  key={action.id}
-                  type="button"
-                  className={`site-header__btn site-header__btn--${action.variant} site-header__btn--mobile`}
-                  aria-disabled="true"
-                  title={action.statusMessage}
-                  onClick={(event) => event.preventDefault()}
-                >
-                  {action.label}
-                </button>
-              ))}
+              {headerActions.map((action) =>
+                action.available && action.href ? (
+                  <a
+                    key={action.id}
+                    href={action.href}
+                    className={`site-header__btn site-header__btn--${action.variant} site-header__btn--mobile`}
+                    onClick={handleCloseMenu}
+                  >
+                    {action.label}
+                  </a>
+                ) : (
+                  <button
+                    key={action.id}
+                    type="button"
+                    className={`site-header__btn site-header__btn--${action.variant} site-header__btn--mobile`}
+                    aria-disabled="true"
+                    title={action.statusMessage}
+                    onClick={(event) => event.preventDefault()}
+                  >
+                    {action.label}
+                  </button>
+                ),
+              )}
             </div>
           </div>
         </div>
