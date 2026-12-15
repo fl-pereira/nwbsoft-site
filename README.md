@@ -40,3 +40,11 @@ npm run test
 npm run build
 npm run preview
 ```
+
+## Deploy no Cloudflare Pages
+
+- **Build command:** `npm run build`
+- **Build output directory:** `dist`
+- **Node.js version:** fixada em `.node-version` (`24`)
+- **Headers e cache:** configurados em `public/_headers` (copiados automaticamente para `dist/_headers`)
+- **SEO básico:** `public/robots.txt`, `public/sitemap.xml` e metadados canônicos/Open Graph para `https://nwbsoft.com.br/` em `index.html`
