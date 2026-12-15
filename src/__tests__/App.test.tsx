@@ -224,6 +224,8 @@ describe('NWBSOFT Institucional Alpha — Comunicação e Seções Completas', (
     expect(within(footer).getByText(new RegExp(`© ${currentYear} NWBSOFT`))).toBeInTheDocument();
     expect(within(footer).queryByText(/Política de Privacidade/i)).not.toBeInTheDocument();
     expect(within(footer).queryByText(/Termos de Uso/i)).not.toBeInTheDocument();
+    expect(within(footer).queryByText(/Site institucional em desenvolvimento/i)).not.toBeInTheDocument();
+    expect(within(footer).queryByText(/versão Alpha/i)).not.toBeInTheDocument();
   });
 
   it('garante que todas as âncoras internas (#...) apontam para IDs únicos e reais no DOM', () => {

@@ -40,3 +40,12 @@ npm run test
 npm run build
 npm run preview
 ```
+
+## Deploy na Cloudflare (Workers Static Assets)
+
+- **Configuração:** `wrangler.jsonc` (`name: "nwbsoft-site"`, `assets.directory: "./dist"`, `observability` e traces habilitados)
+- **Build command:** `npm run build`
+- **Deploy command:** `npx wrangler deploy`
+- **Node.js version:** fixada em `.node-version` (`24`)
+- **Headers e cache:** configurados em `public/_headers` (copiados automaticamente para `dist/_headers`)
+- **SEO básico:** `public/robots.txt`, `public/sitemap.xml` e metadados canônicos/Open Graph para `https://nwbsoft.com.br/` em `index.html`
