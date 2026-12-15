@@ -22,7 +22,7 @@ describe('NWBSOFT Institucional Alpha — Comunicação e Seções Completas', (
     expect(headings[0]).toHaveTextContent('SUA ROTINA');
   });
 
-  it('exibe marca, âncoras distintas e ações sem destinos fictícios no Header', () => {
+  it('exibe marca, âncoras distintas e oculta ações sem destino real no Header', () => {
     render(<App />);
 
     const header = screen.getByRole('banner');
@@ -34,11 +34,8 @@ describe('NWBSOFT Institucional Alpha — Comunicação e Seções Completas', (
     expect(within(nav).getByRole('link', { name: 'Serviços' })).toHaveAttribute('href', '#servicos');
     expect(within(nav).getByRole('link', { name: 'Sobre' })).toHaveAttribute('href', '#sobre');
 
-    for (const label of ['Suporte', 'Área do Cliente']) {
-      const actionButton = within(header).getByRole('button', { name: label });
-      expect(actionButton).toHaveAttribute('aria-disabled', 'true');
-      expect(actionButton).not.toHaveAttribute('href');
-    }
+    expect(within(header).queryByText('Suporte')).not.toBeInTheDocument();
+    expect(within(header).queryByText('Área do Cliente')).not.toBeInTheDocument();
 
     const contactLink = within(header).getByRole('link', { name: 'Contato' });
     expect(contactLink).toHaveAttribute('href', '#contato');
@@ -204,7 +201,7 @@ describe('NWBSOFT Institucional Alpha — Comunicação e Seções Completas', (
     }
   });
 
-  it('renderiza ContactCTA com botão provisório acessível sem destino fictício', () => {
+  it('renderiza ContactCTA direcionado ao WhatsApp oficial da NWBSOFT', () => {
     render(<App />);
 
     expect(screen.getByRole('heading', { level: 2, name: 'Vamos conversar?' })).toBeInTheDocument();
@@ -212,9 +209,10 @@ describe('NWBSOFT Institucional Alpha — Comunicação e Seções Completas', (
       screen.getByText('Conte sua necessidade e veja como a NWBSOFT pode ajudar.'),
     ).toBeInTheDocument();
 
-    const ctaButton = screen.getByRole('button', { name: 'Fale com a NWBSOFT' });
-    expect(ctaButton).toHaveAttribute('aria-disabled', 'true');
-    expect(ctaButton).not.toHaveAttribute('href');
+    const ctaLink = screen.getByRole('link', { name: /Fale com a NWBSOFT/i });
+    expect(ctaLink).toHaveAttribute('href', expect.stringContaining('https://wa.me/5543999514283'));
+    expect(ctaLink).toHaveAttribute('target', '_blank');
+    expect(ctaLink).toHaveAttribute('rel', 'noopener noreferrer');
   });
 
   it('renderiza Footer minimalista com ano dinâmico e sem links ou políticas fictícias', () => {

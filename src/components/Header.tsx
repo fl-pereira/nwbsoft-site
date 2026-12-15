@@ -23,6 +23,8 @@ export function Header() {
     setMobileMenuOpen(false);
   };
 
+  const visibleActions = headerActions.filter((action) => action.visible);
+
   return (
     <header className="site-header">
       <div className="container site-header__inner">
@@ -50,7 +52,7 @@ export function Header() {
           <span className="site-header__divider" aria-hidden="true" />
 
           <div className="site-header__actions">
-            {headerActions.map((action) =>
+            {visibleActions.map((action) =>
               action.available && action.href ? (
                 <a
                   key={action.id}
@@ -111,7 +113,7 @@ export function Header() {
             </nav>
 
             <div className="site-header__mobile-actions">
-              {headerActions.map((action) =>
+              {visibleActions.map((action) =>
                 action.available && action.href ? (
                   <a
                     key={action.id}

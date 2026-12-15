@@ -18,20 +18,16 @@ export function ContactCTA() {
           </div>
 
           <div className="contact-cta__action">
-            <button
-              type="button"
+            <a
+              href={contactCtaContent.ctaHref}
+              target="_blank"
+              rel="noopener noreferrer"
               className="contact-cta__btn"
-              aria-disabled="true"
-              aria-describedby="contact-cta-status"
-              title={contactCtaContent.statusMessage}
-              onClick={(event) => event.preventDefault()}
             >
               <span>{contactCtaContent.ctaLabel}</span>
+              <span className="sr-only"> {contactCtaContent.externalHint}</span>
               <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" />
-            </button>
-            <span id="contact-cta-status" className="sr-only">
-              {contactCtaContent.statusMessage}
-            </span>
+            </a>
           </div>
         </div>
       </div>

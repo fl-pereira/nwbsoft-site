@@ -7,6 +7,7 @@ export interface HeaderActionItem {
   id: 'suporte' | 'area-cliente' | 'contato';
   label: string;
   variant: 'outline' | 'primary';
+  visible: boolean;
   available: boolean;
   href?: string;
   statusMessage: string;
@@ -86,7 +87,8 @@ export interface ContactCtaContent {
   title: string;
   description: string;
   ctaLabel: string;
-  statusMessage: string;
+  ctaHref: string;
+  externalHint: string;
 }
 
 export interface FooterColumn {
@@ -117,6 +119,7 @@ export const headerActions: readonly HeaderActionItem[] = [
     id: 'suporte',
     label: 'Suporte',
     variant: 'outline',
+    visible: false,
     available: false,
     statusMessage: 'Canal de suporte em estruturação.',
   },
@@ -124,6 +127,7 @@ export const headerActions: readonly HeaderActionItem[] = [
     id: 'area-cliente',
     label: 'Área do Cliente',
     variant: 'outline',
+    visible: false,
     available: false,
     statusMessage: 'Área do Cliente em planejamento.',
   },
@@ -131,6 +135,7 @@ export const headerActions: readonly HeaderActionItem[] = [
     id: 'contato',
     label: 'Contato',
     variant: 'primary',
+    visible: true,
     available: true,
     href: '#contato',
     statusMessage: 'Ir para a seção de contato.',
@@ -303,7 +308,9 @@ export const contactCtaContent: ContactCtaContent = {
   title: 'Vamos conversar?',
   description: 'Conte sua necessidade e veja como a NWBSOFT pode ajudar.',
   ctaLabel: 'Fale com a NWBSOFT',
-  statusMessage: 'Canal comercial oficial em definição.',
+  ctaHref:
+    'https://wa.me/5543999514283?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20NWBSOFT%20e%20gostaria%20de%20conversar.',
+  externalHint: '(abre o WhatsApp em nova aba)',
 } as const;
 
 export const footerContent: FooterContent = {
