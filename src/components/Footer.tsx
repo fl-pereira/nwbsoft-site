@@ -39,7 +39,6 @@ export function Footer() {
           <p className="site-footer__copyright">
             © {currentYear} {footerContent.rightsText}
           </p>
-          <p className="site-footer__status">{footerContent.statusNote}</p>
         </div>
       </div>
     </footer>

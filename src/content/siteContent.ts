@@ -100,7 +100,6 @@ export interface FooterContent {
   tagline: string;
   columns: readonly FooterColumn[];
   rightsText: string;
-  statusNote: string;
 }
 
 export const siteBrand = {
@@ -336,5 +335,4 @@ export const footerContent: FooterContent = {
     },
   ],
   rightsText: 'NWBSOFT. Todos os direitos reservados.',
-  statusNote: 'Site institucional em desenvolvimento — versão Alpha.',
 } as const;
