@@ -1,6 +1,5 @@
 /*
- * Tokens visuais locais candidatos do site institucional NWBSOFT (Alpha).
- * Não alteram o DESIGN_SYSTEM.md corporativo nem constituem homologação definitiva.
+ * Tokens locais do site institucional NWBSOFT.
  */
 
 :root {
@@ -23,8 +22,6 @@
   --leading-snug: 1.35;
   --leading-relaxed: 1.55;
 
-  --tracking-brand: 0.24em;
-  --tracking-eyebrow: 0.22em;
   --tracking-tight: -0.02em;
 
   /* Superfícies e texto (tema claro base) */
@@ -41,11 +38,11 @@
   --color-text-inverse: #ffffff;
   --color-text-inverse-muted: rgba(235, 244, 246, 0.86);
 
-  /* Paleta candidata NWBSOFT (grafite, teal, azul acinzentado) */
+  /* Base institucional e tons auxiliares */
   --color-teal-primary: #225e57;
   --color-teal-hover: #1b4d47;
   --color-teal-glow: #228b82;
-  --color-graphite-dark: #0e1b22;
+  --color-graphite-dark: #13252c;
   --color-slate-shape-start: #687a96;
   --color-slate-shape-end: #4c5d75;
 

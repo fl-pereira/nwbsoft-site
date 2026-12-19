@@ -1,3 +1,4 @@
+import brandLight from '../assets/brand/nwbsoft-fundo-claro.svg';
 import { footerContent, siteBrand } from '../content/siteContent';
 import './Footer.css';
 
@@ -10,7 +11,7 @@ export function Footer() {
         <div className="site-footer__top">
           <div className="site-footer__brand-col">
             <a href={siteBrand.homeHref} className="site-footer__brand">
-              {siteBrand.name}
+              <img src={brandLight} alt={siteBrand.name} width={1172} height={232} />
             </a>
             <p className="site-footer__tagline">{footerContent.tagline}</p>
           </div>

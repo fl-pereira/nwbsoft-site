@@ -1,4 +1,5 @@
 import { ArrowRight } from 'lucide-react';
+import brandDark from '../assets/brand/nwbsoft-fundo-escuro.svg';
 import { heroContent } from '../content/siteContent';
 import './Hero.css';
 
@@ -25,7 +26,13 @@ export function Hero() {
           <div className="hero__shape" aria-hidden="true" />
 
           <div className="hero-glass-card">
-            <p className="hero-glass-card__eyebrow">{heroContent.glassCard.eyebrow}</p>
+            <img
+              className="hero-glass-card__brand"
+              src={brandDark}
+              alt={heroContent.glassCard.eyebrow}
+              width={1172}
+              height={232}
+            />
             <p className="hero-glass-card__title">{heroContent.glassCard.title}</p>
             <p className="hero-glass-card__copy">{heroContent.glassCard.description}</p>
           </div>
