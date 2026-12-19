@@ -85,7 +85,7 @@ describe('NWBSOFT Institucional Alpha — Comunicação e Seções Completas', (
     ).toBeInTheDocument();
   });
 
-  it('renderiza Portfolio (#familia-izi) com os 5 produtos da família izi e respeita restrições comerciais', () => {
+  it('renderiza Portfolio (#familia-izi) com os 6 produtos da família izi e respeita restrições comerciais', () => {
     render(<App />);
 
     const portfolioHeading = screen.getByRole('heading', {
@@ -96,7 +96,7 @@ describe('NWBSOFT Institucional Alpha — Comunicação e Seções Completas', (
     expect(section).toHaveAttribute('id', 'familia-izi');
 
     const cards = within(section!).getAllByRole('article');
-    expect(cards).toHaveLength(5);
+    expect(cards).toHaveLength(6);
 
     for (const [name, category, description] of [
       [
@@ -120,9 +120,14 @@ describe('NWBSOFT Institucional Alpha — Comunicação e Seções Completas', (
         'Organização e compartilhamento de artigos, procedimentos e orientações.',
       ],
       [
-        'iziSale',
+        'iziSales',
         'Gestão de propostas',
         'Criação, envio, apresentação e acompanhamento de propostas comerciais.',
+      ],
+      [
+        'iziStore',
+        'Gestão de vendas e estoque',
+        'Registro de vendas e controle de estoque para pequenas lojas, mesmo sem internet.',
       ],
     ]) {
       expect(within(section!).getByRole('heading', { level: 3, name })).toBeInTheDocument();
@@ -142,10 +147,10 @@ describe('NWBSOFT Institucional Alpha — Comunicação e Seções Completas', (
     expect(screen.queryByRole('heading', { name: /Suporte Remoto/i })).not.toBeInTheDocument();
   });
 
-  it('renderiza seção Services (#servicos) dedicada à NWB Services com as 6 frentes planejadas', () => {
+  it('renderiza seção Services (#servicos) dedicada à NWBTech com as 6 frentes planejadas', () => {
     render(<App />);
 
-    const heading = screen.getByRole('heading', { level: 2, name: 'NWB Services' });
+    const heading = screen.getByRole('heading', { level: 2, name: 'NWBTech' });
     const section = heading.closest('section');
     expect(section).toHaveAttribute('id', 'servicos');
 
@@ -222,6 +227,7 @@ describe('NWBSOFT Institucional Alpha — Comunicação e Seções Completas', (
     const currentYear = new Date().getFullYear();
 
     expect(within(footer).getByRole('link', { name: 'NWBSOFT' })).toHaveAttribute('href', '#inicio');
+    expect(within(footer).getByRole('link', { name: 'NWBTech' })).toHaveAttribute('href', '#servicos');
     expect(within(footer).getByText(new RegExp(`© ${currentYear} NWBSOFT`))).toBeInTheDocument();
     expect(within(footer).queryByText(/Política de Privacidade/i)).not.toBeInTheDocument();
     expect(within(footer).queryByText(/Termos de Uso/i)).not.toBeInTheDocument();
