@@ -1,4 +1,4 @@
-import { BarChart3, BookOpen, Clock, FileText, Headphones } from 'lucide-react';
+import { BarChart3, BookOpen, Clock, FileText, Headphones, Store } from 'lucide-react';
 import { portfolioContent, type PortfolioProduct } from '../content/siteContent';
 import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
 import './Portfolio.css';
@@ -15,6 +15,8 @@ function ProductIcon({ icon }: { icon: PortfolioProduct['icon'] }) {
       return <BookOpen size={21} strokeWidth={1.6} aria-hidden="true" />;
     case 'bar-chart':
       return <BarChart3 size={21} strokeWidth={1.6} aria-hidden="true" />;
+    case 'store':
+      return <Store size={21} strokeWidth={1.6} aria-hidden="true" />;
   }
 }
 

@@ -39,7 +39,7 @@ export interface WhatWeDoContent {
 
 export interface PortfolioProduct {
   id: string;
-  icon: 'clock' | 'file-text' | 'headphones' | 'book-open' | 'bar-chart';
+  icon: 'clock' | 'file-text' | 'headphones' | 'book-open' | 'bar-chart' | 'store';
   name: string;
   category: string;
   description: string;
@@ -208,11 +208,18 @@ export const portfolioContent: PortfolioContent = {
       description: 'Organização e compartilhamento de artigos, procedimentos e orientações.',
     },
     {
-      id: 'izisale',
+      id: 'izisales',
       icon: 'bar-chart',
-      name: 'iziSale',
+      name: 'iziSales',
       category: 'Gestão de propostas',
       description: 'Criação, envio, apresentação e acompanhamento de propostas comerciais.',
+    },
+    {
+      id: 'izistore',
+      icon: 'store',
+      name: 'iziStore',
+      category: 'Gestão de vendas e estoque',
+      description: 'Registro de vendas e controle de estoque para pequenas lojas, mesmo sem internet.',
     },
   ],
   availabilityNotice:
@@ -221,7 +228,7 @@ export const portfolioContent: PortfolioContent = {
 
 export const servicesContent: ServicesContent = {
   eyebrow: 'SERVIÇOS DE TI',
-  title: 'NWB Services',
+  title: 'NWBTech',
   subtitle:
     'Divisão dedicada a pequenas empresas que precisam de apoio tecnológico próximo, organizado e preventivo — mesmo sem um departamento próprio de TI.',
   areas: [
@@ -324,7 +331,7 @@ export const footerContent: FooterContent = {
     },
     {
       heading: 'Serviços',
-      links: [{ label: 'NWB Services', href: '#servicos' }],
+      links: [{ label: servicesContent.title, href: '#servicos' }],
     },
     {
       heading: 'Sobre',
