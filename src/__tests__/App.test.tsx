@@ -54,7 +54,7 @@ describe('NWBSOFT Institucional Alpha — Comunicação e Seções Completas', (
     const cta = within(main).getByRole('link', { name: 'Conheça nossas soluções' });
     expect(cta).toHaveAttribute('href', '#solucoes');
 
-    expect(within(main).getByText('NWBSOFT')).toBeInTheDocument();
+    expect(within(main).getByRole('img', { name: 'NWBSOFT' })).toBeInTheDocument();
     expect(within(main).getByText('OTIMIZE')).toBeInTheDocument();
     expect(
       within(main).getByText('Tecnologia pensada para simplificar processos.'),
@@ -221,6 +221,7 @@ describe('NWBSOFT Institucional Alpha — Comunicação e Seções Completas', (
     const footer = screen.getByRole('contentinfo');
     const currentYear = new Date().getFullYear();
 
+    expect(within(footer).getByRole('link', { name: 'NWBSOFT' })).toHaveAttribute('href', '#inicio');
     expect(within(footer).getByText(new RegExp(`© ${currentYear} NWBSOFT`))).toBeInTheDocument();
     expect(within(footer).queryByText(/Política de Privacidade/i)).not.toBeInTheDocument();
     expect(within(footer).queryByText(/Termos de Uso/i)).not.toBeInTheDocument();

@@ -18,11 +18,13 @@
 .site-header__brand {
   display: inline-flex;
   align-items: center;
-  font-size: 1.0625rem;
-  font-weight: 600;
-  letter-spacing: var(--tracking-brand);
-  color: var(--color-text-primary);
-  white-space: nowrap;
+  width: clamp(9rem, 13vw, 10.5rem);
+  min-width: 0;
+}
+
+.site-header__brand img {
+  width: 100%;
+  height: auto;
 }
 
 .site-header__desktop {
@@ -109,6 +111,7 @@ a.site-header__btn {
 
 .site-header__menu-toggle {
   display: none;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
   width: 40px;

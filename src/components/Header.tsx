@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import brandLight from '../assets/brand/nwbsoft-fundo-claro.svg';
 import { headerActions, navLinks, siteBrand } from '../content/siteContent';
 import './Header.css';
 
@@ -33,7 +34,7 @@ export function Header() {
           className="site-header__brand"
           onClick={handleCloseMenu}
         >
-          {siteBrand.name}
+          <img src={brandLight} alt={siteBrand.name} width={1172} height={232} />
         </a>
 
         <div className="site-header__desktop">
