@@ -1,4 +1,4 @@
-import { Compass, Headset, Lock, Network, ShieldCheck, Workflow } from 'lucide-react';
+import { ArrowRight, Compass, Headset, Lock, Network, ShieldCheck, Workflow } from 'lucide-react';
 import { servicesContent, type ServiceArea } from '../content/siteContent';
 import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
 import './Services.css';
@@ -49,7 +49,10 @@ export function Services() {
           ))}
         </ul>
 
-        <p className="services__notice">{servicesContent.availabilityNotice}</p>
+        <a className="services__cta" href={servicesContent.cta.href}>
+          {servicesContent.cta.label}
+          <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" />
+        </a>
       </div>
     </section>
   );

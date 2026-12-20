@@ -65,7 +65,7 @@ export interface ServicesContent {
   title: string;
   subtitle: string;
   areas: readonly ServiceArea[];
-  availabilityNotice: string;
+  cta: NavLinkItem;
 }
 
 export interface AboutPillar {
@@ -275,8 +275,7 @@ export const servicesContent: ServicesContent = {
         'Acompanhamento contínuo dos sistemas que sustentam a operação da empresa, garantindo estabilidade, integrações e uso adequado no dia a dia.',
     },
   ],
-  availabilityNotice:
-    'Modelo de atendimento recorrente em estruturação, com chamados, atendimento remoto autorizado e histórico rastreável. Planos, escopo e disponibilidade comercial serão comunicados futuramente.',
+  cta: { label: 'Conheça a NWBTech', href: 'https://tech.nwbsoft.com.br/' },
 } as const;
 
 export const aboutContent: AboutContent = {
