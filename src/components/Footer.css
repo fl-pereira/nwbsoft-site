@@ -81,6 +81,17 @@
   color: var(--color-text-secondary);
 }
 
+.site-footer__privacy {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-teal-primary);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 @media (max-width: 920px) {
   .site-footer__top {
     grid-template-columns: 1fr;

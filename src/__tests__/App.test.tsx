@@ -229,8 +229,11 @@ describe('NWBSOFT Institucional Alpha — Comunicação e Seções Completas', (
 
     expect(within(footer).getByRole('link', { name: 'NWBSOFT' })).toHaveAttribute('href', '#inicio');
     expect(within(footer).getByRole('link', { name: 'NWBTech' })).toHaveAttribute('href', '#servicos');
-    expect(within(footer).getByText(new RegExp(`© ${currentYear} NWBSOFT`))).toBeInTheDocument();
-    expect(within(footer).queryByText(/Política de Privacidade/i)).not.toBeInTheDocument();
+    expect(footer).toHaveTextContent(`© ${currentYear} NWBSOFT`);
+    expect(within(footer).getByRole('link', { name: 'Privacidade e cookies' })).toHaveAttribute(
+      'href',
+      '/privacidade/',
+    );
     expect(within(footer).queryByText(/Termos de Uso/i)).not.toBeInTheDocument();
     expect(within(footer).queryByText(/Site institucional em desenvolvimento/i)).not.toBeInTheDocument();
     expect(within(footer).queryByText(/versão Alpha/i)).not.toBeInTheDocument();

@@ -38,8 +38,11 @@ export function Footer() {
 
         <div className="site-footer__bottom">
           <p className="site-footer__copyright">
-            © {currentYear} {footerContent.rightsText}
+            © <span suppressHydrationWarning>{currentYear}</span> {footerContent.rightsText}
           </p>
+          <a className="site-footer__privacy" href="/privacidade/">
+            Privacidade e cookies
+          </a>
         </div>
       </div>
     </footer>
