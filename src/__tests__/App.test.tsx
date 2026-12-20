@@ -147,7 +147,7 @@ describe('NWBSOFT Institucional Alpha — Comunicação e Seções Completas', (
     expect(screen.queryByRole('heading', { name: /Suporte Remoto/i })).not.toBeInTheDocument();
   });
 
-  it('renderiza seção Services (#servicos) dedicada à NWBTech com as 6 frentes planejadas', () => {
+  it('renderiza seção Services (#servicos) dedicada à NWBTech com as 6 áreas e o link para o site de serviços', () => {
     render(<App />);
 
     const heading = screen.getByRole('heading', { level: 2, name: 'NWBTech' });
@@ -177,8 +177,9 @@ describe('NWBSOFT Institucional Alpha — Comunicação e Seções Completas', (
     ).toBeInTheDocument();
 
     expect(
-      within(section!).getByText(/Modelo de atendimento recorrente em estruturação/),
-    ).toBeInTheDocument();
+      within(section!).getByRole('link', { name: 'Conheça a NWBTech' }),
+    ).toHaveAttribute('href', 'https://tech.nwbsoft.com.br/');
+    expect(section).not.toHaveTextContent(/atendimento recorrente em estruturação/i);
   });
 
   it('renderiza seção About (#sobre) com o texto institucional e os 3 pilares de entrega', () => {
