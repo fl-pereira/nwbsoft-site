@@ -1,223 +1,128 @@
 .hero {
   position: relative;
   overflow: hidden;
-  background-color: var(--color-graphite-dark);
-  background-image:
-    radial-gradient(
-      ellipse 48% 70% at 38% 10%,
-      rgba(26, 144, 132, 0.56) 0%,
-      rgba(19, 102, 97, 0.28) 44%,
-      rgba(14, 27, 34, 0) 74%
-    ),
-    radial-gradient(
-      circle at 60% 22%,
-      rgba(36, 132, 124, 0.36) 0%,
-      rgba(14, 27, 34, 0) 56%
-    ),
-    linear-gradient(
-      115deg,
-      rgba(9, 17, 23, 0.44) 0%,
-      rgba(14, 27, 34, 0.08) 46%,
-      rgba(10, 19, 26, 0.54) 100%
-    );
-  color: var(--color-text-inverse);
+  isolation: isolate;
+  color: white;
+  background:
+    radial-gradient(ellipse at 65% 15%, #1c504c, transparent 68%), var(--color-graphite-dark);
+  padding-block: clamp(4.6rem, 7.4vw, 7.4rem);
 }
-
 .hero__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  grid-template-columns: minmax(0, 52%) minmax(0, 43%);
+  justify-content: space-between;
   align-items: center;
-  gap: clamp(2.5rem, 5vw, 4.5rem);
-  padding-block: clamp(3.75rem, 6.8vw, 5.75rem);
 }
-
-.hero__content {
-  position: relative;
-  z-index: 2;
-  max-width: 520px;
-}
-
 .hero__title {
-  font-size: var(--text-hero);
-  font-weight: 700;
-  line-height: var(--leading-tight);
-  letter-spacing: var(--tracking-tight);
-  color: var(--color-text-inverse);
+  font-size: clamp(2.5rem, 4.85vw, 4.24rem);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  font-weight: 690;
 }
-
 .hero__subtitle {
-  margin-top: 1.25rem;
-  max-width: 34ch;
-  font-size: clamp(1rem, 1.35vw, 1.125rem);
-  font-weight: 300;
-  line-height: var(--leading-snug);
-  color: var(--color-text-inverse-muted);
+  margin-top: 1.35rem;
+  max-width: 38ch;
+  font-size: clamp(1rem, 1.49vw, 1.28rem);
+  color: #e1eeec;
+  line-height: 1.52;
 }
-
 .hero__cta {
   display: inline-flex;
+  gap: 1.25rem;
   align-items: center;
-  gap: 0.75rem;
-  margin-top: 2rem;
-  padding: 0.75rem 1.35rem;
-  border: 1px solid var(--color-border-hero-cta);
+  margin-top: 2.1rem;
+  padding: 0.9rem 1.35rem;
+  color: var(--color-graphite-dark);
+  background: white;
   border-radius: var(--radius-sm);
-  font-size: var(--text-sm);
-  font-weight: 500;
-  color: var(--color-text-inverse);
-  background-color: rgba(255, 255, 255, 0.02);
-  transition:
-    background-color var(--transition-fast),
-    border-color var(--transition-fast);
+  font-weight: 600;
 }
-
+.hero__cta:focus-visible {
+  outline-color: var(--color-focus-dark);
+}
 .hero__cta:hover {
-  background-color: rgba(255, 255, 255, 0.09);
-  border-color: rgba(255, 255, 255, 0.68);
+  background: #dcf5ef;
 }
-
-.hero__cta:focus-visible,
-.hero :focus-visible {
-  outline: 2px solid var(--color-focus-dark);
-  outline-offset: 2px;
-}
-
 .hero__visual {
   position: relative;
   display: flex;
-  justify-content: flex-end;
-  align-items: center;
+  justify-content: center;
 }
-
 .hero__shape {
   position: absolute;
-  right: -24px;
-  bottom: -78px;
-  z-index: 1;
-  width: clamp(190px, 24vw, 270px);
-  height: clamp(200px, 25vw, 285px);
-  border-radius: var(--radius-shape);
-  background: linear-gradient(
-    145deg,
-    var(--color-slate-shape-start) 0%,
-    var(--color-slate-shape-end) 100%
-  );
-  transform: rotate(-21deg);
+  width: 145%;
+  top: 50%;
+  left: 54%;
+  transform: translate(-50%, -50%);
+  z-index: -1;
+  color: #54bcad;
   pointer-events: none;
 }
-
 .hero-glass-card {
   position: relative;
-  z-index: 2;
-  width: 100%;
-  max-width: 460px;
-  min-height: 276px;
-  padding: clamp(1.85rem, 3.4vw, 2.6rem) clamp(1.65rem, 3.2vw, 2.5rem);
+  width: min(90%, 25rem);
   border-radius: var(--radius-glass);
-  border: 1px solid var(--color-border-glass);
-  background-color: rgba(19, 37, 44, 0.44);
-  background-image: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.13) 0%,
-    rgba(255, 255, 255, 0.05) 55%,
-    rgba(208, 224, 232, 0.09) 100%
-  );
-  backdrop-filter: blur(22px) saturate(112%);
-  -webkit-backdrop-filter: blur(22px) saturate(112%);
-  box-shadow:
-    var(--shadow-glass),
-    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  padding: clamp(1.85rem, 3vw, 2.7rem);
+  background: linear-gradient(125deg, #244c4ed6, #13252c94);
+  border: 1px solid #ffffff54;
+  backdrop-filter: blur(18px);
 }
-
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .hero-glass-card {
-    background: rgba(23, 41, 50, 0.94);
-  }
-}
-
 .hero-glass-card__brand {
   width: 9rem;
   height: auto;
+  margin-left: -0.25rem;
 }
-
 .hero-glass-card__title {
-  margin-top: 1.5rem;
-  font-size: var(--text-glass-title);
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: 0.02em;
-  color: var(--color-text-inverse);
+  margin: 1.9rem 0 0.6rem;
+  font-size: clamp(2rem, 3vw, 2.65rem);
+  font-weight: 590;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
 }
-
 .hero-glass-card__copy {
-  margin-top: 1.25rem;
-  max-width: 24ch;
-  font-size: clamp(1rem, 1.45vw, 1.1875rem);
-  font-weight: 300;
-  line-height: 1.45;
-  color: rgba(238, 245, 247, 0.88);
+  max-width: 23ch;
+  font-size: 1.13rem;
+  color: #edf6f4;
 }
-
 @media (max-width: 920px) {
-  .hero__grid {
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
-    padding-block: 3rem 3.75rem;
-  }
-
-  .hero__content {
-    max-width: 100%;
-  }
-
-  .hero__visual {
-    justify-content: center;
-    padding-bottom: 1.25rem;
-  }
-
   .hero-glass-card {
-    max-width: 480px;
-    min-height: 236px;
+    padding: 1.65rem;
+    width: 100%;
   }
-
-  .hero__shape {
-    right: calc(50% - 255px);
-    bottom: -56px;
+  .hero-glass-card__copy {
+    font-size: 1rem;
   }
 }
-
-@media (max-width: 560px) {
+@media (max-width: 760px) {
+  .hero {
+    padding-block: 3.4rem 5rem;
+  }
   .hero__grid {
-    gap: 2rem;
-    padding-block: 2.5rem 3.25rem;
+    grid-template-columns: 100%;
+    gap: 4.9rem;
   }
-
+  .hero__content {
+    max-width: 30rem;
+  }
+  .hero__title {
+    font-size: clamp(1.8rem, 9.8vw, 3.55rem);
+  }
   .hero__subtitle {
-    margin-top: 1rem;
+    margin-top: 1.1rem;
   }
-
   .hero__cta {
     margin-top: 1.5rem;
   }
-
   .hero-glass-card {
-    min-height: 210px;
-    padding: 1.6rem 1.4rem;
-    border-radius: 18px;
+    width: min(88%, 22rem);
+    border-radius: 16px;
   }
-
   .hero-glass-card__title {
-    margin-top: 1.1rem;
+    margin-top: 1.2rem;
   }
-
-  .hero-glass-card__copy {
-    margin-top: 0.9rem;
-  }
-
   .hero__shape {
-    width: 170px;
-    height: 180px;
-    border-radius: 34px;
-    right: -12px;
-    bottom: -46px;
+    width: min(98%, 23rem);
+    left: 50%;
+    top: 52%;
   }
 }

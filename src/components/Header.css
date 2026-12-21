@@ -114,8 +114,8 @@ a.site-header__btn {
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border: 1px solid var(--color-border-control);
   border-radius: var(--radius-sm);
@@ -145,6 +145,8 @@ a.site-header__btn {
     display: block;
     position: fixed;
     top: var(--header-height-mobile);
+    max-height: calc(100dvh - var(--header-height-mobile));
+    overflow: auto;
     inset-inline: 0;
     background-color: var(--color-surface);
     border-bottom: 1px solid var(--color-border-subtle);
@@ -182,6 +184,6 @@ a.site-header__btn {
 
   .site-header__btn--mobile {
     width: 100%;
-    height: 40px;
+    height: 44px;
   }
 }
