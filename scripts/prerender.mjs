@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createElement } from 'react';
 import { renderToString } from 'react-dom/server';
 import { build } from 'vite';
@@ -17,7 +17,15 @@ await build({
 
 const { App, portfolioContent, productPages, productPath } =
   await import('../node_modules/.tmp/prerender/App.mjs');
-const html = await readFile('dist/index.html', 'utf8');
+const templateHtml = await readFile('dist/index.html', 'utf8');
+// Mantém o caminho anterior para HTML já entregue e evita reutilizar respostas
+// que a versão anterior permitia guardar como imutáveis, inclusive erros 404.
+const style = templateHtml.match(/href="(\/assets\/index-([\w-]+)\.css)"/);
+if (!style) throw new Error('Folha de estilos da página inicial ausente no build.');
+const stylesheet = `/styles/nwbsoft-${style[2]}.css`;
+await mkdir('dist/styles', { recursive: true });
+await copyFile('dist' + style[1], 'dist' + stylesheet);
+const html = templateHtml.replace(style[1], stylesheet);
 const root = '<div id="root"></div>';
 if (!html.includes(root)) throw new Error('Contêiner da página inicial ausente.');
 function render(template, path) {
