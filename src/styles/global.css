@@ -68,43 +68,9 @@ section[id] {
   border: 0;
 }
 
-.section-eyebrow {
-  margin-bottom: 0.5rem;
-  font-size: var(--text-xs);
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--color-teal-primary);
-}
-
-.section-accent {
-  width: 36px;
-  height: 2px;
-  background-color: var(--color-teal-primary);
-}
-
-[data-reveal='pending'] {
-  opacity: 0;
-  transform: translateY(14px);
-}
-
-[data-reveal='visible'] {
-  opacity: 1;
-  transform: translateY(0);
-  transition:
-    opacity var(--transition-reveal),
-    transform var(--transition-reveal);
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  [data-reveal] {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
   }
 
   *,

@@ -1,15 +1,12 @@
 import { ArrowRight } from 'lucide-react';
 import { contactCtaContent } from '../content/siteContent';
-import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
 import './ContactCTA.css';
 
 export function ContactCTA() {
-  const { ref, revealState } = useRevealOnScroll<HTMLDivElement>();
-
   return (
     <section id="contato" className="contact-cta" aria-labelledby="contact-cta-heading">
       <div className="container">
-        <div className="contact-cta__banner" ref={ref} data-reveal={revealState}>
+        <div className="contact-cta__banner">
           <div className="contact-cta__copy">
             <h2 id="contact-cta-heading" className="contact-cta__title">
               {contactCtaContent.title}

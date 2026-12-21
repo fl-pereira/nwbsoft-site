@@ -1,4 +1,4 @@
-import { readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createElement } from 'react';
 import { renderToString } from 'react-dom/server';
 import { build } from 'vite';
@@ -15,9 +15,56 @@ await build({
   },
 });
 
-const { App } = await import('../node_modules/.tmp/prerender/App.mjs');
+const { App, portfolioContent, productPages, productPath } =
+  await import('../node_modules/.tmp/prerender/App.mjs');
 const html = await readFile('dist/index.html', 'utf8');
 const root = '<div id="root"></div>';
 if (!html.includes(root)) throw new Error('Contêiner da página inicial ausente.');
-const content = renderToString(createElement(App));
-await writeFile('dist/index.html', html.replace(root, () => `<div id="root">${content}</div>`));
+function render(template, path) {
+  const markup = renderToString(createElement(App, { path }));
+  return template.replace(root, () => `<div id="root">${markup}</div>`);
+}
+
+await writeFile('dist/index.html', render(html, '/'));
+
+function escapeText(value) {
+  return value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
+}
+
+for (const { id, name, category } of portfolioContent.products) {
+  const path = productPath(id);
+  const url = `https://nwbsoft.com.br${path}`;
+  const title = `${name} — ${category} | NWBSOFT`;
+  const description = productPages[id].intro;
+  const graph = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: title,
+    url,
+    description,
+    inLanguage: 'pt-BR',
+    isPartOf: { '@id': 'https://nwbsoft.com.br/' },
+  };
+  const template = html
+    .replace(/<title>.*?<\/title>/, () => `<title>${escapeText(title)}</title>`)
+    .replace(
+      /((?:name="(?:twitter:)?description"|property="og:description") content=")[^"]*/g,
+      (_, prefix) => prefix + escapeText(description),
+    )
+    .replace(
+      /((?:name="twitter:title"|property="og:title") content=")[^"]*/g,
+      (_, prefix) => prefix + escapeText(title),
+    )
+    .replace(
+      /((?:rel="canonical" href|property="og:url" content)=")[^"]*/g,
+      (_, prefix) => prefix + url,
+    )
+    .replace(
+      /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
+      () =>
+        `<script type="application/ld+json">${JSON.stringify(graph).replaceAll('<', '\\u003c')}</script>`,
+    )
+    .replace('name="robots" content="index,follow"', 'name="robots" content="noindex,follow"');
+  await mkdir('dist' + path, { recursive: true });
+  await writeFile('dist' + path + 'index.html', render(template, path));
+}

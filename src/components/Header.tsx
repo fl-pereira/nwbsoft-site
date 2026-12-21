@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import brandLight from '../assets/brand/nwbsoft-fundo-claro.svg';
 import { headerActions, navLinks, siteBrand } from '../content/siteContent';
 import './Header.css';
 
-export function Header() {
+export function Header({ home = '' }: { home?: string }) {
+  const toggle = useRef<HTMLButtonElement>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -12,6 +13,7 @@ export function Header() {
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
+        toggle.current?.focus();
         setMobileMenuOpen(false);
       }
     };
@@ -30,7 +32,7 @@ export function Header() {
     <header className="site-header">
       <div className="container site-header__inner">
         <a
-          href={siteBrand.homeHref}
+          href={home + siteBrand.homeHref}
           className="site-header__brand"
           onClick={handleCloseMenu}
         >
@@ -42,7 +44,7 @@ export function Header() {
             <ul className="site-header__nav-list">
               {navLinks.map((item) => (
                 <li key={item.href}>
-                  <a href={item.href} className="site-header__nav-link">
+                  <a href={home + item.href} className="site-header__nav-link">
                     {item.label}
                   </a>
                 </li>
@@ -80,6 +82,7 @@ export function Header() {
 
         <button
           type="button"
+          ref={toggle}
           className="site-header__menu-toggle"
           aria-expanded={mobileMenuOpen}
           aria-controls="mobile-navigation"
@@ -102,7 +105,7 @@ export function Header() {
                 {navLinks.map((item) => (
                   <li key={item.href}>
                     <a
-                      href={item.href}
+                      href={home + item.href}
                       className="site-header__mobile-link"
                       onClick={handleCloseMenu}
                     >

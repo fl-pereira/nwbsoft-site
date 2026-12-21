@@ -1,0 +1,254 @@
+.product {
+  color: white;
+  background: var(--color-graphite-dark);
+  padding-block: clamp(2.5rem, 5vw, 4.6rem);
+}
+.product__layout,
+.flow {
+  display: grid;
+  grid-template-columns: 46% 47%;
+  align-items: center;
+  justify-content: space-between;
+}
+.product__back,
+.product__jump,
+.siblings a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  font-weight: 550;
+}
+.product__back,
+.product__jump {
+  color: #91e1d6;
+}
+.product__back {
+  margin: -0.5rem 0 1.7rem;
+}
+.product__jump {
+  margin-top: 1.4rem;
+}
+.product a:focus-visible {
+  outline-color: var(--color-focus-dark);
+}
+.product a:hover,
+.siblings a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.product h1 {
+  font-size: clamp(3rem, 5vw, 4.5rem);
+  font-weight: 680;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+.product__lead {
+  margin: 1rem 0;
+  font-size: clamp(1.45rem, 2.1vw, 2rem);
+  letter-spacing: -0.03em;
+  font-weight: 530;
+  text-wrap: balance;
+  line-height: 1.25;
+}
+.product__description {
+  color: #d9e8e7;
+  max-width: 45ch;
+  font-size: 1.09rem;
+}
+.example,
+.capture {
+  margin: 0;
+  min-width: 0;
+}
+.capture img {
+  width: 100%;
+  height: auto;
+}
+.example {
+  width: min(100%, 27rem);
+  justify-self: center;
+}
+.example__paper {
+  position: relative;
+  padding: clamp(1.4rem, 3vw, 2.4rem);
+  background: #fafdfb;
+  color: var(--color-graphite-dark);
+  clip-path: polygon(0 0, calc(100% - 34px) 0, 100% 34px, 100% 100%, 0 100%);
+}
+.example__paper::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 34px;
+  height: 34px;
+  background: #a6dcd5;
+}
+.example__name {
+  font-size: 1.32rem;
+  font-weight: 680;
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+  max-width: 95%;
+}
+.example dl {
+  margin: 1.65rem 0 0;
+}
+.example dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding: 0.8rem 0;
+  border-top: 1px solid #d4dfde;
+  flex-wrap: wrap;
+}
+.example dt {
+  color: var(--color-text-secondary);
+}
+.example dd {
+  margin: 0 0 0 auto;
+  text-align: right;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+.example dl .example__result {
+  padding: 1.1rem 0 0;
+  border-top: 1px dashed #789690;
+}
+.example__result :is(dt, dd) {
+  font-weight: 680;
+  color: var(--color-teal-primary);
+}
+.product figcaption {
+  margin-top: 1rem;
+  text-align: center;
+  color: #c5d8d8;
+  font-size: 0.9rem;
+}
+.flow {
+  padding-block: var(--section-pad-y);
+  align-items: start;
+}
+.flow__notice {
+  margin-top: 1.25rem;
+  max-width: 36ch;
+}
+.flow ol {
+  list-style: decimal;
+  padding-left: 1.65rem;
+}
+.flow li {
+  padding-left: 0.6rem;
+}
+.flow li::marker {
+  font-weight: 650;
+  color: var(--color-teal-primary);
+}
+.flow li + li {
+  margin-top: 2rem;
+}
+.flow h3 {
+  font-size: 1.3rem;
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+}
+.flow li p {
+  margin-top: 0.45rem;
+}
+.siblings {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding-bottom: 2.4rem;
+  color: var(--color-teal-primary);
+}
+@media (max-width: 760px) {
+  .product__layout,
+  .flow {
+    grid-template-columns: 100%;
+    gap: 2.25rem;
+  }
+  .product__back {
+    margin-bottom: 1rem;
+  }
+  .product__description {
+    font-size: 1rem;
+  }
+  .example dl div {
+    font-size: 0.94rem;
+  }
+  .flow__notice {
+    max-width: 48ch;
+  }
+  .siblings {
+    font-size: 0.94rem;
+  }
+}
+
+/* Suportes dos exemplos fictícios, sem simular a interface dos produtos. */
+.example--izistore .example__paper {
+  padding-bottom: 2.6rem;
+  clip-path: none;
+  mask:
+    linear-gradient(black 0 0) top / 100% calc(100% - 8px) no-repeat,
+    radial-gradient(circle at bottom, transparent 5px, black 5.5px) bottom / 16px 9px repeat-x;
+}
+.example--izistore .example__paper::before,
+.example--izihelp .example__paper::before,
+.example--izibook .example__paper::before {
+  display: none;
+}
+.example--izistore .example__name {
+  text-align: center;
+}
+.example--izihelp .example__paper,
+.example--izibook .example__paper {
+  clip-path: none;
+}
+.example--izihelp dl div:not(:last-child) {
+  position: relative;
+  justify-content: flex-start;
+  border: 0;
+  padding: 0.6rem 0 0.6rem 1.45rem;
+}
+.example--izihelp dl div:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  inset: 0.95rem auto auto 0;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: var(--color-teal-primary);
+}
+.example--izihelp dl div:not(:last-child) dd {
+  margin: 0;
+  text-align: left;
+}
+.example--izihelp dl .example__result {
+  margin-top: 1rem;
+}
+.example--izibook .example__paper {
+  padding-left: clamp(2.2rem, 4.2vw, 3.5rem);
+  mask: radial-gradient(circle at 14px, transparent 4px, black 4.5px) 0 0 / 100% 28px;
+}
+.example__shift {
+  display: grid;
+  grid-template-columns: 1fr auto auto 1fr;
+  gap: 0.45rem;
+  margin-top: 1.45rem;
+  font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-teal-primary);
+}
+.example__shift span {
+  border-top: 5px solid #54bcad;
+  padding-top: 0.35rem;
+}
+.example__shift span:last-child {
+  text-align: right;
+}
+.example__shift + dl {
+  margin-top: 0.8rem;
+}

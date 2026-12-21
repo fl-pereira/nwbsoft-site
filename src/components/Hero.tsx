@@ -23,7 +23,18 @@ export function Hero() {
         </div>
 
         <div className="hero__visual">
-          <div className="hero__shape" aria-hidden="true" />
+          <svg className="hero__shape" viewBox="0 0 540 510" aria-hidden="true" fill="none">
+            {Array.from({ length: 23 }, (_, i) => (
+              <path
+                key={i}
+                transform={`translate(${4 * i} ${4 * i}) scale(1.35)`}
+                d="M0 0H82L320 262V300H232L90 143.68V300H0Z M222 0H320V244L222 136.12Z"
+                stroke="currentColor"
+                strokeOpacity={0.24 + i * 0.019}
+                strokeWidth=".75"
+              />
+            ))}
+          </svg>
 
           <div className="hero-glass-card">
             <img

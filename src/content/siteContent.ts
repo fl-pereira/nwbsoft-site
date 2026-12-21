@@ -27,7 +27,7 @@ export interface HeroContent {
 
 export interface WhatWeDoPillar {
   id: string;
-  icon: 'monitor' | 'layers';
+  href: string;
   title: string;
   description: string;
 }
@@ -39,14 +39,12 @@ export interface WhatWeDoContent {
 
 export interface PortfolioProduct {
   id: string;
-  icon: 'clock' | 'file-text' | 'headphones' | 'book-open' | 'bar-chart' | 'store';
   name: string;
   category: string;
   description: string;
 }
 
 export interface PortfolioContent {
-  eyebrow: string;
   title: string;
   subtitle: string;
   products: readonly PortfolioProduct[];
@@ -55,13 +53,11 @@ export interface PortfolioContent {
 
 export interface ServiceArea {
   id: string;
-  icon: 'headset' | 'shield-check' | 'network' | 'lock' | 'compass' | 'workflow';
   title: string;
   description: string;
 }
 
 export interface ServicesContent {
-  eyebrow: string;
   title: string;
   subtitle: string;
   areas: readonly ServiceArea[];
@@ -70,13 +66,11 @@ export interface ServicesContent {
 
 export interface AboutPillar {
   id: string;
-  icon: 'server' | 'workflow' | 'line-chart';
   title: string;
   description: string;
 }
 
 export interface AboutContent {
-  eyebrow: string;
   title: string;
   intro: string;
   pillarsHeading: string;
@@ -143,13 +137,13 @@ export const headerActions: readonly HeaderActionItem[] = [
 
 export const heroContent: HeroContent = {
   headlineLines: ['DESCOMPLIQUE', 'SUA ROTINA'],
-  subtitle: 'Soluções de software e serviços de TI para maior eficiência de seu negócio.',
+  subtitle: 'Desenvolvemos sistemas e cuidamos da TI de pequenas empresas.',
   ctaLabel: 'Conheça nossas soluções',
   ctaHref: '#solucoes',
   glassCard: {
     eyebrow: 'NWBSOFT',
     title: 'OTIMIZE',
-    description: 'Tecnologia pensada para simplificar processos.',
+    description: 'Do primeiro orçamento ao contrato assinado.',
   },
 } as const;
 
@@ -158,68 +152,61 @@ export const whatWeDoContent: WhatWeDoContent = {
   pillars: [
     {
       id: 'desenvolvimento-software',
-      icon: 'monitor',
-      title: 'DESENVOLVIMENTO DE SOFTWARE',
+      title: 'Desenvolvimento de software',
+      href: '#familia-izi',
       description:
-        'Transformamos processos manuais em sistemas eficientes. Criamos soluções digitais que reduzem retrabalho, conectam dados e acompanham o crescimento do seu negócio.',
+        'Conheça a família izi, com sistemas para organizar propostas, contratos, vendas e outras rotinas da empresa.',
     },
     {
       id: 'servicos-ti-resumo',
-      icon: 'layers',
-      title: 'SERVIÇOS DE TI',
+      title: 'Serviços de TI',
+      href: '#servicos',
       description:
-        'Suporte técnico, atendimento por chamados e apoio tecnológico para manter a operação da sua empresa estável e segura no dia a dia.',
+        'A NWBTech ajuda com computadores, redes e sistemas em Londrina e região, à distância ou no local.',
     },
   ],
 } as const;
 
 export const portfolioContent: PortfolioContent = {
-  eyebrow: 'SOFTWARE · FAMÍLIA IZI',
-  title: 'Conheça as soluções da família izi',
+  title: 'Família izi',
   subtitle:
-    'Sistemas desenvolvidos para funcionar de maneira independente e simplificar os processos do dia a dia, com possibilidade de integração futura.',
+    'Projetamos cada sistema para funcionar de forma independente. Escolha uma rotina para conhecer o produto.',
   products: [
     {
       id: 'izirp',
-      icon: 'clock',
       name: 'iziRP',
       category: 'Gestão de ponto eletrônico',
-      description: 'Registro, tratamento, apuração e acompanhamento da jornada de trabalho.',
+      description: 'Confira a jornada prevista e as marcações do relógio de ponto.',
     },
     {
       id: 'izihelp',
-      icon: 'headphones',
       name: 'iziHelp',
       category: 'Gestão de chamados',
-      description: 'Abertura, organização, acompanhamento e histórico de atendimentos.',
+      description: 'Acompanhe o atendimento desde o pedido de ajuda até a solução.',
     },
     {
       id: 'izicontract',
-      icon: 'file-text',
       name: 'iziContract',
       category: 'Gestão de contratos digitais',
-      description: 'Criação, controle, formalização e assinatura de contratos digitais.',
+      description: 'Reúna os dados do cliente, revise o contrato e acompanhe a assinatura.',
     },
     {
       id: 'izibook',
-      icon: 'book-open',
       name: 'iziBook',
       category: 'Gestão do conhecimento',
-      description: 'Organização e compartilhamento de artigos, procedimentos e orientações.',
+      description: 'Organize artigos e procedimentos para sua equipe e seus clientes.',
     },
     {
       id: 'izisales',
-      icon: 'bar-chart',
       name: 'iziSales',
       category: 'Gestão de propostas',
-      description: 'Criação, envio, apresentação e acompanhamento de propostas comerciais.',
+      description: 'Apresente valores, envie propostas e acompanhe os pedidos de alteração.',
     },
     {
       id: 'izistore',
-      icon: 'store',
       name: 'iziStore',
       category: 'Gestão de vendas e estoque',
-      description: 'Registro de vendas e controle de estoque para pequenas lojas, mesmo sem internet.',
+      description: 'Registre as vendas e acompanhe o estoque da loja, mesmo sem internet.',
     },
   ],
   availabilityNotice:
@@ -227,91 +214,80 @@ export const portfolioContent: PortfolioContent = {
 } as const;
 
 export const servicesContent: ServicesContent = {
-  eyebrow: 'SERVIÇOS DE TI',
   title: 'NWBTech',
   subtitle:
-    'Divisão dedicada a pequenas empresas que precisam de apoio tecnológico próximo, organizado e preventivo — mesmo sem um departamento próprio de TI.',
+    'Nossa divisão de serviços de TI atende pequenos negócios em Londrina e região. Você explica o problema e aprova o orçamento antes do serviço.',
   areas: [
     {
       id: 'suporte-tecnico',
-      icon: 'headset',
       title: 'Suporte técnico',
       description:
         'Auxílio na resolução de problemas em computadores, periféricos, sistemas, aplicativos e ferramentas de trabalho.',
     },
     {
       id: 'manutencao-preventiva',
-      icon: 'shield-check',
       title: 'Manutenção preventiva',
       description:
         'Verificações periódicas das estações de trabalho para acompanhar atualizações, armazenamento e saúde do ambiente.',
     },
     {
       id: 'infraestrutura-ti',
-      icon: 'network',
       title: 'Infraestrutura de TI',
       description:
         'Apoio relacionado a redes, conectividade, equipamentos e organização do ambiente tecnológico.',
     },
     {
       id: 'seguranca-backups',
-      icon: 'lock',
       title: 'Segurança e backups',
       description:
         'Orientação e apoio na adoção de boas práticas de segurança digital, proteção de dados e rotinas de backup.',
     },
     {
       id: 'apoio-tecnologico',
-      icon: 'compass',
       title: 'Apoio tecnológico empresarial',
       description:
         'Orientação sobre ferramentas, organização de recursos e intermediação técnica com fornecedores.',
     },
     {
       id: 'gestao-sistemas-empresariais',
-      icon: 'workflow',
       title: 'Gestão de sistemas empresariais',
       description:
-        'Acompanhamento contínuo dos sistemas que sustentam a operação da empresa, garantindo estabilidade, integrações e uso adequado no dia a dia.',
+        'Ajudamos a identificar falhas nos programas de trabalho e a tratar problemas com o fornecedor do sistema.',
     },
   ],
   cta: { label: 'Conheça a NWBTech', href: 'https://tech.nwbsoft.com.br/' },
 } as const;
 
 export const aboutContent: AboutContent = {
-  eyebrow: 'SOBRE A NWBSOFT',
   title: 'Sobre a NWBSOFT',
   intro:
-    'A NWBSOFT desenvolve softwares e oferece apoio tecnológico para empresas que buscam mais controle, agilidade e estabilidade no dia a dia. Unimos capacidade de desenvolvimento com experiência real em sustentação de sistemas, conectando tecnologia e negócio sem complicação.',
-  pillarsHeading: 'O que sustenta a nossa entrega:',
+    'A NWBSOFT nasceu da experiência do fundador com suporte técnico e sustentação de sistemas. É desse contato com quem usa a tecnologia no trabalho que vêm as ideias para os nossos produtos.',
+  pillarsHeading: 'Como trabalhamos',
   pillars: [
     {
       id: 'ambientes-criticos',
-      icon: 'server',
-      title: 'Vivência em ambientes críticos',
+      title: 'Investigação de falhas',
       description:
-        'Bagagem em suporte avançado, investigação de falhas, redes, bancos de dados e análise de causa raiz em operações corporativas exigentes.',
+        'Quando um sistema para, investigamos o que mudou no programa, no computador ou na rede.',
     },
     {
       id: 'atuacao-ponta-a-ponta',
-      icon: 'workflow',
-      title: 'Atuação ponta a ponta',
+      title: 'Desenvolvimento e implantação',
       description:
-        'Domínio do ciclo completo — do desenvolvimento e implantação de sistemas até o treinamento de usuários e suporte contínuo.',
+        'Antes de escrever código, entendemos como a equipe trabalha. Na implantação, explicamos como usar o sistema na rotina.',
     },
     {
       id: 'gestao-previsibilidade',
-      icon: 'line-chart',
-      title: 'Gestão e previsibilidade',
+      title: 'Histórico de atendimento',
       description:
-        'Trabalho orientado por SLAs, documentação técnica, indicadores de desempenho e melhoria contínua para eliminar problemas recorrentes.',
+        'Registramos o problema, os testes e a solução para que a equipe tenha por onde começar se a falha voltar.',
     },
   ],
 } as const;
 
 export const contactCtaContent: ContactCtaContent = {
   title: 'Vamos conversar?',
-  description: 'Conte sua necessidade e veja como a NWBSOFT pode ajudar.',
+  description: 'Qual tarefa toma mais tempo na sua empresa? Conte pra gente pelo WhatsApp.',
   ctaLabel: 'Fale com a NWBSOFT',
   ctaHref:
     'https://wa.me/5543999514283?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20NWBSOFT%20e%20gostaria%20de%20conversar.',

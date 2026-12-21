@@ -2,7 +2,7 @@ import brandLight from '../assets/brand/nwbsoft-fundo-claro.svg';
 import { footerContent, siteBrand } from '../content/siteContent';
 import './Footer.css';
 
-export function Footer() {
+export function Footer({ home = '' }: { home?: string }) {
   const currentYear = new Date().getFullYear();
 
   return (
@@ -10,7 +10,7 @@ export function Footer() {
       <div className="container">
         <div className="site-footer__top">
           <div className="site-footer__brand-col">
-            <a href={siteBrand.homeHref} className="site-footer__brand">
+            <a href={home + siteBrand.homeHref} className="site-footer__brand">
               <img src={brandLight} alt={siteBrand.name} width={1172} height={232} />
             </a>
             <p className="site-footer__tagline">{footerContent.tagline}</p>
@@ -25,7 +25,7 @@ export function Footer() {
                 <ul className="site-footer__link-list">
                   {column.links.map((link) => (
                     <li key={link.label}>
-                      <a href={link.href} className="site-footer__link">
+                      <a href={home + link.href} className="site-footer__link">
                         {link.label}
                       </a>
                     </li>

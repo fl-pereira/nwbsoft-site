@@ -11,3 +11,54 @@
     padding-top: var(--header-height-mobile);
   }
 }
+
+.site-main h2 {
+  font-size: clamp(1.88rem, 3vw, 2.65rem);
+  font-weight: 660;
+  letter-spacing: -0.038em;
+  line-height: 1.14;
+  text-wrap: balance;
+}
+.site-main :is(.directions, .portfolio, .services, .flow, .history, .contact-cta) p {
+  color: var(--color-text-secondary);
+  text-wrap: pretty;
+  line-height: 1.62;
+}
+.site-main svg {
+  flex: none;
+}
+.site-header .site-header__nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.96rem;
+}
+.site-header .site-header__btn {
+  min-height: 44px;
+  font-size: 0.95rem;
+  padding-inline: 1.35rem;
+}
+.site-header .site-header__brand {
+  width: clamp(9.4rem, 15.2vw, 12.5rem);
+  margin-left: -0.3rem;
+  min-height: 44px;
+}
+.site-footer :is(.site-footer__link, .site-footer__copyright, .site-footer__privacy) {
+  font-size: 0.9rem;
+}
+.site-footer .site-footer__link {
+  display: inline-block;
+  padding-block: 0.23rem;
+}
+::selection {
+  color: var(--color-graphite-dark);
+  background: #a4efe1;
+}
+@media (max-width: 760px) {
+  .site-main h2 {
+    font-size: clamp(1.8rem, 7.5vw, 2.35rem);
+  }
+  .site-main .sr-only {
+    font-size: 1rem;
+  }
+}
